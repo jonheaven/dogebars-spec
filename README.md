@@ -1,85 +1,112 @@
 # Doge Bars
 
-> Ð is the dog. 子 is the puppy. Work turns puppies into metal.
+> Ð is the dog. 子 is the puppy. Melt the puppies, and the chain strikes the metal.
 
-Doge Bars turns Dogecoin's proof of work into precious metal. Gold, platinum and moon are
-**struck by the chain itself**, on the luckiest blocks ever mined. Copper, bronze and silver are
-**cast by anyone** who does the work with Dogecoin's own hash function. An open protocol with no
-owner, no mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Reference code and test
-vectors: [reference/](reference/). Example bars: [examples/](examples/).
+Doge Bars turns Dogecoin's proof of work into precious metal. **The chain strikes the bars**: every
+lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week and 1 moon a year.
+**People prospect for them** by melting DOGE, and each strike draws its winner from everyone who
+melted since the last one. The bar lands in the winner's wallet. An open protocol with no owner, no
+mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Reference code and test vectors:
+[reference/](reference/). Example bars: [examples/](examples/).
 
 Working name. Drafted by the doginals.lol team to be co-authored with other Dogecoin builders
 before launch: issues and pull requests welcome. License: CC0.
 
 ## The story
 
-Every minute, miners around the world hash to find the next Dogecoin block. Each block has a
-target, and any hash below it wins. Most winning hashes are just barely good enough. But once in a
-while a miner finds a hash so far below the target that it is ten thousand, a hundred thousand, a
-million times better than it needed to be.
+Every minute, miners around the world race to find the next Dogecoin block. Each block has a
+target, and any hash below it wins. Most winning hashes are only just good enough. But now and then
+a miner finds a hash far below the target: 60 times better than it needed to be, or 1,440, or
+10,080, or 525,600. Those are Dogecoin's hour, day, week and year, counted in blocks.
 
 Nobody can plan that. No pool, no bot, no whale. It is pure luck, spread fairly over all the
 hashpower in the world, and it has been happening since December 2013.
 
-**Those blocks strike bars.** One in 10,000 blocks strikes gold: about one a week. One in 100,000
-strikes platinum: about one a season. One in a million strikes a moon bar: about one every two
-years. Each bar lives on the block's first koinu and belongs to whoever holds it. Some sit in
-mining pools. Some were spent long ago and travel through wallets that don't know they carry gold.
-Some are in wallets nobody will ever open again.
+**Those blocks strike bars**: silver for an hour's luck, gold for a day's, platinum for a week's,
+moon for a year's.
 
-Everyone else can **cast** bars by hand, the way Dogecoin itself was mined over the years:
+**Prospectors melt DOGE to win them.** A claim is one small transaction that destroys at least Ð 1
+(it sends it to an `OP_RETURN`, which nobody can ever spend). When the next lucky block arrives, its
+own hash picks one claim from everyone who melted since the last strike, with chances in proportion
+to the DOGE melted. The bar appears in the winner's wallet. The bar's **weight** is all the DOGE
+melted in its round: the losers' DOGE melts into the winner's bar.
 
-* **Copper** takes a CPU, like the first shibes mining in 2013. A minute or two in a browser.
-* **Bronze** takes a GPU, like the mining rigs of 2014.
-* **Silver** takes an ASIC, the machines that mine Dogecoin today.
-* **Gold and above** only the whole network can make.
+Before launch, and whenever nobody claims, bars stay with the miner who struck them: the **wild
+bars**. About 100,000 silver, 3,900 gold, 630 platinum and 12 moon bars were struck between 2013
+and today. Some sit with mining pools. Some were spent long ago and travel through wallets that
+don't know they carry gold. Some are in wallets nobody will ever open again.
 
-Every cast bar is an inscription of an exact weight (1, 10 or 100 kB) whose art is on chain, and
-its assay, the mining work it holds, is measured in koinu against Dogecoin's own difficulty.
+## What you see, step by step
+
+1. On a Doge Bars site you press **Prospect** and choose how much to melt, say Ð 10. Your wallet
+   signs one transaction.
+2. Within the hour the next lucky block lands. The site shows the round: who melted, how much, and
+   the draw.
+3. If you win, the bar is already in your wallet. Any Doge Bars-aware wallet or explorer shows it as
+   "Gold bar · block 6,543,210 · Ð 1,240 melted".
+4. Optionally, you **cast** it: inscribe the bar's art onto it so every Doginals explorer shows it,
+   even ones that don't know Doge Bars. One small inscription, only for bars someone cares about.
+5. You sell it on any marketplace that honors Doge Bars, or keep it.
+
+## The numbers
+
+A valid block's hash is spread evenly below its target, so a block reaches luck `k` with chance
+exactly `1/k`. With 1,372 blocks a day (Dogecoin's rate in December 2026):
+
+| Metal | Block luck | How often | Per year | Already struck since 2013 |
+| --- | --- | --- | --- | --- |
+| Silver | 60 or more | 22 a day | ~8,000 | ~103,800 |
+| Gold | 1,440 or more | 6 a week | ~300 | ~3,870 |
+| Platinum | 10,080 or more | 1 a week | ~49 | ~632 |
+| Moon | 525,600 or more | 1 a year | ~1 | ~12 |
+
+(Each metal counts only the blocks that miss the next metal up.) The "already struck" column is the
+expectation over 6.5 million blocks; the exact list comes from scanning the chain.
+
+A round lasts about an hour, so there is always one open. Dogecoin carries about 26,000 transactions
+a day, so even a few hundred claims a day is a lot of new activity without filling blocks.
 
 ## The questions a buyer should ask
 
-**Who issues them?** Gold, platinum and moon: the chain, by luck, at rates set by probability. Copper,
-bronze and silver: anyone, by work. Nobody can issue more gold than the chain strikes.
+**Who issues them?** Dogecoin's proof of work. No team decides when a bar exists, what metal it is,
+or how many there are.
 
-**How is supply controlled?** Struck bars: about 52 gold, 5 platinum and half a moon a year, plus the
-ones struck since 2013 (about 660 gold, 66 platinum and 6 moon by probability; the exact list comes
-from scanning the chain). Cast bars: unlimited, but every one costs real work, and the work for
-each metal rises with Dogecoin's difficulty.
+**How is supply controlled?** By probability, forever. About 8,000 silver, 300 gold, 49 platinum and
+one moon a year, whatever anyone does. Melting more DOGE doesn't make more bars; it makes the same
+bars heavier.
 
-**How do you stop bots?** With work, the only fair gatekeeper that needs no gatekeeper. Struck bars
-can't be botted at all: they come from block luck, so the only way to find more is to mine Dogecoin.
-Cast bars cost proof of work per bar, so a bot pays the same price per bar as a person. Contested
-work pieces require at least the work's metal, so sniping a piece costs real hardware time.
+**How do you stop bots?** You can't bot luck. The only way to strike more bars is to mine Dogecoin.
+Claims cost real DOGE, and a bot's Ð 100 has exactly the same chance as a person's Ð 100. No
+allowlists, captchas or servers to game.
 
-**Is it fair?** Struck bars go to whoever found the block, in exact proportion to hashpower, then
-reach everyone else through open markets: miners turning luck into something people can own.
-Anyone with a laptop can cast copper today.
+**Is it fair?** Strikes: in exact proportion to hashpower. Draws: in exact proportion to DOGE melted,
+decided by a hash nobody knew until the block was found. Rules anyone can check, from the chain
+alone.
 
-**What do I own?** A struck bar is a koinu: the first koinu of its block, held in your wallet like
-rare sats on Bitcoin. Its holder can inscribe art onto that koinu (a **struck cast**) so every
-Doginals explorer shows it. A cast bar is a Doginal: an exact weight of bytes, its art on chain, its
-work checkable by anyone.
+**What do I own?** One koinu. Your wallet holds it, it moves like an inscription, and you can sell it
+with the same kind of signed offer Doginals use.
+
+**What is it worth?** At least the story, and provably the burn: every bar shows the DOGE destroyed
+to win it, its block, its luck and its hash. On Bitcoin, Bitbars' worth comes from expensive
+blockspace. On Dogecoin, blockspace is cheap (Ð 0.01 per kB), so a Doge bar's worth comes from
+things that can't be cheap: luck in Dogecoin's proof of work, and DOGE melted forever.
 
 **Why would anyone want one?**
 
-* **Gold that can't be faked or printed.** Its proof is the block itself.
-* **History.** "The gold bar of block 1,234,567", struck on a date, by a pool, with an exact luck number.
-  The luckiest block in Dogecoin history is a number someone holds.
-* **Treasure hunting.** Old struck koinu are out there in ordinary wallets. Check yours.
-* **The mining eras.** Copper, bronze and silver mirror CPU, GPU and ASIC. Number nerds get assays in
-  koinu, luck factors and hashes. Normies get actual Dogecoin gold bars.
-* **Mint marks and works.** Rival mints stamp their own bars; works like the Dogecoin Core source can be
-  cast piece by piece and completed as a set.
+* **Gold that can't be printed.** Its proof is the block itself.
+* **History.** "The moon bar of block 1,234,567", struck on a date, by a pool, with an exact luck
+  number. The luckiest block in Dogecoin history is a number someone holds.
+* **A burn with a prize.** DOGE is inflationary; prospecting melts it, and every bar records how much.
+* **Treasure hunting.** Wild bars from 2013 on are out there in ordinary wallets. Check yours.
+* **Something for everyone.** Number nerds get luck factors, hashes and weights. Normies get actual
+  Dogecoin gold bars.
 
-**What does it solve?** It gives Dogecoin's proof of work, the thing that secures the chain, a form
-people can own, see and trade. It gives miners a new way to earn from luck. It gives every Doginals
-marketplace one shared, open collectible with a real supply schedule.
+**Doesn't this fill the chain with junk?** No. A claim is a normal transaction with a 6-byte
+`OP_RETURN`, not an inscription. Nothing is inscribed until a bar exists and its owner wants art.
 
-**What are the risks?** Demand is unproven (the Bitbars marketplace had nothing listed when we
-checked). Struck-bar owners need koinu-aware wallets or a struck cast to show them off. Cast bars
-are unlimited in count, so their value is in metal, weight and story, not scarcity. Prices are
-markets, not promises.
+**What are the risks?** Demand is unproven. Wallets need Doge Bars support to show bars before they
+are cast. Melted DOGE is gone, win or lose. And paying for a chance at a prize can count as a lottery
+under some countries' laws, even with no operator; each site must check its own.
 
 ## Doge Bars and Bitbars
 
@@ -89,47 +116,43 @@ one-of-a-kind pieces), from one operator's mint and marketplace.
 
 | | Bitbars (Bitcoin) | Doge Bars (Dogecoin) | Why |
 | --- | --- | --- | --- |
-| What it is | A product: one site's mint, marketplace, wallet and API | An open protocol any indexer or site can honor | Two sites (or ten) can mint and trade the same bars; no one can switch it off |
+| What it is | A product: one site's mint, marketplace, wallet and API | An open protocol any indexer, wallet or site can honor | Two sites (or ten) can run it; no one can switch it off |
 | Validity | Whatever bitbars.io's server recognizes | Rules anyone checks from chain data, with test vectors | Indexers agree by construction |
-| Source of value | Blockspace: Bitcoin fees are expensive, so bytes are costly | Proof of work and block luck | Dogecoin blockspace is cheap (Ð 0.01 per kB). Copying Bitbars directly would make cheap, endless bars with no market. Dogecoin's scarce thing is work |
-| Who issues the rare ones | The mint, on demand | The chain, by block luck | Can't be botted, premined or printed |
-| Supply | Unlimited Classic and White Noise; finite Engraved | Struck: fixed by probability. Cast: unlimited but each costs work. Works: finite | Scarcity comes from the chain, not from a team |
-| Size unit | 1 kB = 1,000 bytes (early bars 1,024) | 1 kB = 1,000 bytes | Same. Dogecoin fees are priced per kB, so it is the chain's own unit |
-| Sizes | 1–256 kB, powers of two (9 sizes) | 1, 10, 100 kB | Decimal like the koinu and metric bullion. 100 kB is Dogecoin's largest standard transaction. Fewer sizes, deeper markets |
-| Self-reference | Each bar names its sat | Each bar names its casting coin, and its work is bound to it | Same anti-copy idea, without needing a koinu index for cast bars |
-| Grades | None | Copper, bronze, silver (work); gold, platinum, moon (luck) | Gives number nerds something real to measure, and normies "gold" |
-| Engraved series | A recording cut into one-of-a-kind bars | Works: any publishable file cut into pieces, first to complete each piece | Same idea, open to anyone, with a minimum metal against sniping |
-| White Noise | Random bytes, hidden until clicked | Any cast bar may pad with random noise | Kept as an art option, not a series |
-| Art | On chain, draws its sat number | On chain SVG in the metal's finish, weight and mark | Same: the art is the inscription |
-| Fees | No mint fee; network fees and 330-sat postage | No protocol fee; each mint sets its own fee through its mint mark; dust-limit postage | Sites earn for their service; the protocol stays neutral |
+| Source of value | Blockspace: Bitcoin fees are expensive, so bytes cost real money | Proof-of-work luck, plus DOGE melted | Dogecoin blockspace is cheap. Copying Bitbars directly would make cheap, endless bars with no market |
+| Who issues them | The mint, on demand | The chain, by block luck | Can't be botted, premined or printed |
+| Supply | Unlimited Classic and White Noise; finite Engraved | ~8,000 a year, fixed by probability | Scarcity comes from the chain, not from a team |
+| How you get one | Pay the mint, get a bar | Melt DOGE, win the next strike; or buy one | Turns issuance into an event every hour |
+| Grades | Size (1–256 kB) | Metal by luck: silver, gold, platinum, moon | Rarity people grasp at a glance, on Dogecoin's own clock |
+| What it is on chain | An inscription of exact size | A koinu, plus an optional cast inscription | Only bars someone cares about get inscribed |
+| Self-reference | Each bar names its sat | Each bar is its koinu; a cast names its block and sits on the bar | Same anti-copy idea |
+| Art | On chain, draws its sat number | On chain SVG: metal, block, weight, mark | Same: the art is the inscription |
+| Fees | No mint fee; network fees and 330-sat postage | No protocol fee; each site sets its own through its mint mark; the melt is burned, not paid to anyone | Sites earn for their service; the protocol stays neutral |
 | Trading | Their marketplace, signed sale offers, no fee | Any marketplace, the same kind of signed offers | Same mechanism, shared liquidity |
-| Mining | None | Cast bars use an 80-byte header like a Dogecoin block, so Dogecoin mining software and hardware can mine them | Turns Dogecoin's miners into bar makers |
+| Mining | None | Every block is a chance to strike | Dogecoin's miners are the mint |
 
-Where it doesn't need to differ, it doesn't: exact-size inscriptions, on-chain art, one-of-a-kind
-work pieces, no protocol fee, signed-offer trading.
+Where it doesn't need to differ, it doesn't: on-chain art, no protocol fee, signed-offer trading.
 
 ## The four-founder lens
 
-* **Satoshi:** proof of work as the source of value, no trusted party. Struck bars are a pure function
-  of block headers; cast bars are hashcash on Dogecoin's own hash.
-* **Casey Rodarmor:** bearer assets on L1. Struck bars are ordinal theory for luck: the first koinu of
-  a lucky block, like rare sats. Cast bars are plain Doginals. A small rule set, fair issuance.
-* **CZ:** liquidity and standards. Fixed weights and metals make cast bars a commodity with floors and
-  bids; struck bars are unique trophies; one open standard means one market.
-* **Elon:** fun and Doge-native. Actual Dogecoin gold, a moon metal, miners striking gold, and a
-  story anyone gets in one sentence.
+* **Satoshi:** proof of work as the source of value, no trusted party. Strikes and draws are pure
+  functions of the chain.
+* **Casey Rodarmor:** bearer assets on L1, ordinal theory for luck. A bar is a koinu, like a rare sat;
+  casting is a plain Doginal.
+* **CZ:** liquidity and standards. Four metals, deep markets, one open standard means one market.
+* **Elon:** fun and Doge-native. Actual Dogecoin gold, a moon metal, a draw every hour, and a story
+  anyone gets in one sentence.
 
 ## Two mints, one market
 
-Each mint registers a mark (example: `DLOL` for doginals.lol) and sets its own fee. Both index every
-bar with the same rules and pass the same vectors. A bar minted on one site lists, shows and sells
-on the other through one shared signed-offer format. They launch together at the same activation
-height. A first joint work: the Dogecoin Core source tree (MIT), cast piece by piece.
+Each site registers a mark (example: `DLOL` for doginals.lol) and sets its own fee for sending claims.
+Every site indexes every round with the same rules, so a claim sent from one site can win a bar that
+shows and sells on all of them. They launch together at the same activation height.
 
 ## To agree before launch
 
-* The name (and so the hallmark magic).
-* Activation heights `A₀` and `A`.
+* The name.
+* The activation height `A`.
 * Mint marks and fees.
 * The shared listing format, and who builds what.
-* The struck-bar list from a full chain scan, published alongside the spec.
+* The wild-bar list from a full chain scan, published alongside the spec.
+* Legal advice on prospecting in each site's markets.
