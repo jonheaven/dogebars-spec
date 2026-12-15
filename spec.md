@@ -6,7 +6,7 @@
 **Protocol fee:** none
 **License:** CC0
 **Name:** working name
-**Why and lore:** [README.md](README.md)
+**Story:** [README.md](README.md) · **Why each rule:** [DESIGN.md](DESIGN.md)
 
 Dogecoin's proof of work strikes bars, and people melt DOGE for a chance to win them.
 
@@ -151,11 +151,16 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
   on chain to clutter the Doginals space. Only bars get art, and only when their holders choose.
 * **Wallets.** A wallet lists its coins (for example from a UTXO API) and asks an indexer which
   outpoints hold bars.
-* **Standardness.** `OP_RETURN` outputs with a value are standard in Dogecoin Core (they are exempt
-  from the dust rule). Mint sites SHOULD test claims on regtest before launch.
+* **Building claims.** Wallets SHOULD fund claims from coins that carry no inscription or bar, so
+  nothing else lands on the claim output's first koinu, and SHOULD keep the claim output unspent until
+  its round ends. If it is spent first, the bar still follows its koinu (§6).
+* **Standardness.** Dogecoin Core relays `OP_RETURN` outputs that carry a value; it is how provable
+  burns are made. Mint sites SHOULD still test claims on regtest before launch.
 * **Law.** Paying (melting) for a chance at a prize can count as a lottery in some places, even with
   no operator taking the money. Mint sites SHOULD get legal advice for their markets before offering
-  claims.
+  claims. [DESIGN.md](DESIGN.md) §6 gives the no-chance fallback (highest melt wins).
+* **Liquidity.** The protocol holds no money. Anyone may run standing bids for bars from their own
+  DOGE (DESIGN.md §4).
 
 ## 11. Reference
 

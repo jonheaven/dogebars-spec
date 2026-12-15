@@ -6,7 +6,8 @@ Doge Bars turns Dogecoin's proof of work into precious metal. **The chain strike
 lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week and 1 moon a year.
 **People prospect for them** by melting DOGE, and each strike draws its winner from everyone who
 melted since the last one. The bar lands in the winner's wallet. An open protocol with no owner, no
-mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Reference code and test vectors:
+mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Why every rule is the way it is,
+and what we rejected: [DESIGN.md](DESIGN.md). Reference code and test vectors:
 [reference/](reference/). Example bars: [examples/](examples/).
 
 Working name. Drafted by the doginals.lol team to be co-authored with other Dogecoin builders
@@ -85,6 +86,10 @@ alone.
 
 **What do I own?** One koinu. Your wallet holds it, it moves like an inscription, and you can sell it
 with the same kind of signed offer Doginals use.
+
+**Can I sell it back instantly?** Not to the protocol: it holds no money, so there is nothing to
+steal or rug. Any site or trader can run a standing bid ("I buy any gold bar for Ð X") from their own
+DOGE, and competition sets the floor.
 
 **What is it worth?** At least the story, and provably the burn: every bar shows the DOGE destroyed
 to win it, its block, its luck and its hash. On Bitcoin, Bitbars' worth comes from expensive
