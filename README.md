@@ -43,6 +43,11 @@ melted in its round: the losers' DOGE melts into the winner's bar.
 **A claim can say something.** The same burn carries a short message, so "Ð 500 for the new year" is
 a burn anyone can read and a ticket in the draw. If it wins, the words are engraved on the bar.
 
+**Losing still counts.** A melt that doesn't win becomes **copper ore** on your address: Ð 1 melted,
+1 ore. Ore piles up round after round, and once you have Ð 100 of it, one small transaction
+**forges** it into a copper bar, engraved with whatever you write, in your wallet to keep or sell.
+Every claim ends in a bar or in ore toward one.
+
 Before launch, and whenever nobody claims, bars stay with the miner who struck them: the **wild
 bars**. About 100,000 silver, 3,900 gold, 630 platinum and 12 moon bars were struck between 2013
 and today. Some sit with mining pools. Some were spent long ago and travel through wallets that
@@ -183,6 +188,7 @@ shows and sells on all of them. They launch together at the same activation heig
 
 * The name.
 * The activation height `A`.
+* The copper height `C` (it may equal `A`), and the Ð 100 forge minimum.
 * Mint marks and fees. Register each site's mark in block `A` itself, so nobody squats it, with a
   fee floor above 0 so other sites cannot stamp it for free.
 * The shared listing format, and who builds what.

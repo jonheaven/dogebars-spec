@@ -18,6 +18,8 @@ Dogecoin's proof of work strikes bars, and people melt DOGE for a chance to win 
   claim output, in their wallet.
 * **Wild bars.** A strike with no claims (and every strike before launch) leaves its bar on the
   block's first koinu, with the miner.
+* **Copper.** A melt that does not win is not wasted: it becomes copper ore on the prospector's
+  address, and once there is Ð 100 of it, the prospector can forge it into a copper bar.
 
 A bar is a single koinu. It moves the way an inscription does, and its holder may cast art onto it
 as a Doginal so any explorer shows it. Any indexer, marketplace or wallet may honor bars.
@@ -32,6 +34,8 @@ as a Doginal so any explorer shows it. Any indexer, marketplace or wallet may ho
   header.
 * **Chain order:** block height, then transaction position in the block.
 * **`A`:** the activation height, from which claims count. TBD.
+* **`C`:** the copper height, from which drawn rounds pay copper ore (§9). TBD, at least `A`; it may
+  equal `A`.
 
 ## 2. The metals
 
@@ -43,6 +47,8 @@ At the 1,372 blocks a day Dogecoin made in December 2026:
 | Gold | 1,440 to 10,079 | 6 a week | ~300 | ~3,870 |
 | Platinum | 10,080 to 525,599 | 1 a week | ~49 | ~632 |
 | Moon | 525,600 or more | 1 a year | ~1 | ~12 |
+
+Copper is not struck. It is forged from the melt of claims that did not win (§9).
 
 A valid block's PoW hash is uniform below its target, so the chance of luck at least `k` is exactly
 `1/k` for every block. The "before launch" column is that expectation over the 6.5 million blocks
@@ -66,6 +72,8 @@ A transaction is a **claim** when:
    * `d5 01 <note>`: a plain claim;
    * `d5 02 <mark> <note>`: a claim naming a mint mark, where `<mark>` is 4 bytes of `[A-Z0-9]`
      (§8).
+
+   The kind `d5 03` is a forge (§9), never a claim.
 2. That `OP_RETURN` output's value is at least 子 100,000,000 (Ð 1). This value is the **melt**: an
    `OP_RETURN` output can never be spent, so the DOGE is destroyed.
 3. Output 0, the **claim output**, is P2PKH or P2SH and holds at least 子 100,000.
@@ -120,7 +128,8 @@ The holder of a bar may give it art that any Doginals explorer shows. An inscrip
 **cast** of a bar when:
 
 1. Its body begins with the 27-byte hallmark `<!--DOGEBAR 1 X HHHHHHHH-->`, where `X` is the bar's
-   metal (`S`, `G`, `P` or `M`) and `HHHHHHHH` its block height in lowercase hex.
+   metal (`S`, `G`, `P`, `M`, or `C` for copper) and `HHHHHHHH` its block height in lowercase hex (for
+   copper, the height of its forge).
 2. Its genesis transaction's input 0 carries the envelope and spends the outpoint holding the bar,
    with the bar at offset 0.
 3. It is the first inscription meeting 1–2 for that bar, in chain order.
@@ -150,18 +159,51 @@ in total. A won bar carries its claim's verified mark. A mark never affects the 
 A mark's `fee` is a floor: a site may charge more in the same transaction, priced however it likes.
 A fee of 0 lets any claim carry the mark.
 
-## 9. What an indexer records
+## 9. Copper ore and forging
+
+From height `C`, every round drawn at a strike `S ≥ C` pays **copper ore**: each claim in it that
+did not win credits its melt, in koinu, as ore to the address of its claim output. The winning
+claim earns none; its melt is already in the bar's weight. Ore is a number indexers keep per address.
+It is not a token: it cannot be sent, and it leaves its address only by forging.
+
+A transaction is a **forge** when:
+
+1. Exactly one of its outputs is an `OP_RETURN` holding one push (as in §4) whose payload is
+   `d5 03 <amount> <note>`: `<amount>` is 8 bytes, a little-endian count of koinu of ore, where 0
+   means all of the address's ore; `<note>` is up to 70 bytes, read as a claim's note is. The
+   `OP_RETURN` may carry any value, including 0.
+2. Output 0 is P2PKH or P2SH and holds at least 子 100,000. Its address, the **forger**, holds at
+   least the amount in ore (all of it, for 0), and that amount is at least 子 10,000,000,000 (Ð 100).
+3. If output 0 is P2PKH, input 0 is that key's own spend: exactly two direct pushes `<sig> <pubkey>`,
+   where the pubkey is 33 bytes (`02`/`03`) or 65 (`04`) and hashes to output 0's address, the
+   signature is strict DER with S at most n/2 and hash type exactly `SIGHASH_ALL`, and it verifies
+   for input 0 under the P2PKH script of that key.
+4. It is not a coinbase transaction, and it is confirmed at height `C` or later.
+
+A forge takes the amount from the forger's ore and makes a **copper bar** on the first koinu of its
+output 0, with that amount as its weight and the note as its engraving. A transaction that fails any
+rule is an ordinary transaction and takes nothing. Copper bars move and are cast like every bar (§6,
+§7), and are named by their forge: "the copper bar of `<txid>`".
+
+Ore and forges apply in chain order. The ore a strike pays is credited after its block's
+transactions, so it can be forged from the next block on. A P2SH address cannot be proven from its
+spend, so for P2SH only rule 2 holds the bar at home: anyone may forge P2SH ore, but the copper bar
+always lands in the address that earned it.
+
+## 10. What an indexer records
 
 * **Strikes:** height, metal, luck.
 * **Rounds:** claims, total melt, winner (or wild).
 * **Bars:** metal, block, weight, verified mark, engraving, prospector (the address of the winning
   claim's output 0: who won the bar, which never changes as it is sold), current location (outpoint
   and offset), cast inscription if any.
+* **Copper:** each address's ore (unforged, earned, forged), and each copper bar: forge
+  transaction, weight, engraving, forger, current location, cast if any.
 
 Strikes, rounds and draws are pure functions of the chain. Bar locations follow the same rules as
 inscriptions. After a reorganization, recompute the affected strikes, rounds and locations.
 
-## 10. Notes (informative)
+## 11. Notes (informative)
 
 * **Odds.** About one round an hour. A claim's chance is its share of that round's melt.
 * **Withholding.** A miner who finds a striking block learns its draw first. Throwing the block away
@@ -179,6 +221,11 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
 * **What the market does.** Each round is an open contest for one bar of unknown metal. Prospectors
   who value bars higher melt more, so over time a round's melt tends toward what its bar is worth to
   them. The melt is the market's price for new bars, paid to nobody.
+* **Copper.** Ore is the melt itself, whenever it was sent and however it was split, so copper adds
+  no timing or splitting edge and never changes the draw. It gives every claim an outcome: a bar, or
+  ore toward one. Ore cannot be sent, so there is no ore market to game; only forged bars trade. A
+  forge is one small transaction, however many claims made its ore, so copper adds nothing to the
+  chain but the bars people choose to make.
 * **Claims are small.** One ordinary transaction with an `OP_RETURN`: no inscription, nothing left
   on chain to clutter the Doginals space. Only bars get art, and only when their holders choose.
 * **Wallets.** A wallet lists its coins (for example from a UTXO API) and asks an indexer which
@@ -191,8 +238,8 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
 * **Liquidity.** The protocol holds no money. Anyone may run standing bids for bars from their own
   DOGE (DESIGN.md §4).
 
-## 11. Reference
+## 12. Reference
 
-`reference/dogebar.mjs` (no dependencies; Node's built-in scrypt) computes strikes, parses claims,
-runs the draw, and makes and parses casts. `node reference/check.mjs` runs `reference/vectors.json`.
+`reference/dogebar.mjs` (no dependencies; Node's built-in scrypt) computes strikes, parses claims and
+forges, runs the draw, credits ore, and makes and parses casts. `node reference/check.mjs` runs `reference/vectors.json`.
 Example casts: [examples/](examples/).

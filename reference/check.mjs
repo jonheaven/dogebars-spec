@@ -2,7 +2,7 @@
 // node reference/check.mjs --write   regenerates vectors.json (deterministic)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { claimScript, draw, makeCast, parseCast, parseClaim, parseRefiner, strikeFromHash } from './dogebar.mjs';
+import { claimScript, draw, forgeScript, makeCast, oreFromRound, parseCast, parseClaim, parseForge, parseRefiner, strikeFromHash } from './dogebar.mjs';
 
 const file = fileURLToPath(new URL('./vectors.json', import.meta.url));
 const toHex = (b) => Buffer.from(b).toString('hex');
@@ -12,7 +12,7 @@ const SH = 'a914' + '22'.repeat(20) + '87';
 const D1 = 100_000_000n;
 
 function build() {
-  const v = { strikes: [], claims: [], draws: [], casts: [] };
+  const v = { strikes: [], claims: [], draws: [], casts: [], forges: [], ore: [] };
 
   const T = 1n << 220n;
   for (const [note, luck, expect] of [
@@ -47,7 +47,8 @@ function build() {
     ['claim output is not P2PKH or P2SH', ok(D1, claimScript(), '0014' + '33'.repeat(20)), null],
     ['lowercase mark', ok(D1, '6a06d502' + Buffer.from('dlol').toString('hex')), null],
     ['marked kind without a full mark', ok(D1, '6a04d502444c'), null],
-    ['unknown kind', ok(D1, '6a02d503'), null],
+    ['unknown kind', ok(D1, '6a02d504'), null],
+    ['a forge is not a claim', ok(D1, forgeScript()), null],
     ['two OP_RETURN outputs', [...ok(D1), { value: '0', script: '6a02d501' }], null],
   ]) {
     v.claims.push({ note, outputs, expect });
@@ -62,7 +63,29 @@ function build() {
   const winner2 = draw({ pow: fromHex(pow), height: 6_600_001, claims: melts.map((m) => ({ melt: BigInt(m) })) });
   v.draws.push({ note: 'same claims, next height', pow, height: 6_600_001, melts, expect: winner2 });
 
-  for (const code of ['S', 'G', 'P', 'M']) {
+  const fo = (script, out0 = PKH, out0v = 100_000n) => [
+    { value: out0v.toString(), script: out0 },
+    { value: '0', script },
+  ];
+  for (const [note, outputs, expect] of [
+    ['forge all ore, no note', fo(forgeScript()), { amount: '0', note: null }],
+    ['forge Ð 100 of ore with a note, P2SH', fo(forgeScript(100n * D1, 'ding'), SH), { amount: (100n * D1).toString(), note: 'ding' }],
+    ['forge with the longest note (70 bytes)', fo(forgeScript(0n, 'c'.repeat(70))), { amount: '0', note: 'c'.repeat(70) }],
+    ['amount cut short', fo('6a09d503' + '00'.repeat(7)), null],
+    ['a claim is not a forge', fo(claimScript()), null],
+    ['forge output below dust', fo(forgeScript(), PKH, 99_999n), null],
+  ]) {
+    v.forges.push({ note, outputs, expect });
+  }
+  const round = [
+    { address: 'DAaa', melt: '100000000' },
+    { address: 'DBbb', melt: '2500000000' },
+    { address: 'DAaa', melt: '700000000' },
+  ];
+  const ore = oreFromRound(round.map((c) => ({ ...c, melt: BigInt(c.melt) })), 1);
+  v.ore.push({ note: 'losers keep their melt as ore; the winner (index 1) earns none', claims: round, winner: 1, expect: Object.fromEntries([...ore].map(([a, k]) => [a, k.toString()])) });
+
+  for (const code of ['S', 'G', 'P', 'M', 'C']) {
     v.casts.push({ body: toHex(makeCast({ code, block: 6_543_210, weightKoinu: 4_200_000_000n })), expect: { code, block: 6_543_210 } });
   }
   v.casts.push({ body: toHex(new TextEncoder().encode('<!--DOGEBAR 1 X 0063d7ea--><svg/>')), expect: null });
@@ -93,6 +116,15 @@ if (process.argv.includes('--write')) {
   }
   for (const d of v.draws) {
     check(draw({ pow: fromHex(d.pow), height: d.height, claims: d.melts.map((m) => ({ melt: BigInt(m) })) }) === d.expect, `draw: ${d.note}`);
+  }
+  for (const f of v.forges) {
+    const got = parseForge(f.outputs.map((o) => ({ value: BigInt(o.value), script: o.script })));
+    const norm = got && { amount: got.amount.toString(), note: got.note };
+    check(JSON.stringify(norm) === JSON.stringify(f.expect), `forge: ${f.note}`);
+  }
+  for (const o of v.ore) {
+    const got = oreFromRound(o.claims.map((c) => ({ ...c, melt: BigInt(c.melt) })), o.winner);
+    check(JSON.stringify(Object.fromEntries([...got].map(([a, k]) => [a, k.toString()]))) === JSON.stringify(o.expect), `ore: ${o.note}`);
   }
   for (const c of v.casts) check(JSON.stringify(parseCast(fromHex(c.body))) === JSON.stringify(c.expect), `cast: ${c.expect?.code ?? 'bad'}`);
   check(parseRefiner(fromHex(v.refiner), 'application/json')?.mark === 'DLOL', 'refiner');

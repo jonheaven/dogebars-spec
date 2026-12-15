@@ -54,6 +54,17 @@ depends on trusting them. A burn costs everyone exactly the same and trusts no o
 **Do I have to burn to own one?**
 No. Buy one from someone who won. Burning is only how new bars come into the world.
 
+**What if I never win?**
+You still get copper. Every claim that doesn't win becomes copper ore on your address, one ore per
+Ð melted. When you have Ð 100 of ore, you can forge it into a copper bar with your own engraving.
+A copper bar is a real bar: it sits in your wallet, moves like any bar, and can be cast and sold.
+Ore itself cannot be sent or traded, so nobody can farm it, rent it or flood a market with it.
+
+**Why isn't copper dropped every block, like the chain strikes the others?**
+Because bots would win it. Dealing copper out per block rewards whoever claims right after a strike,
+or whoever fills empty blocks with tiny claims. Ore is just your melt, whenever you sent it and
+however you split it, so a person and a bot with the same DOGE get exactly the same copper.
+
 **Isn't this just a lottery?**
 It is a contest with a collectible at the end. You play against the other prospectors, not a house:
 nobody takes a cut of the melt, so there is no house edge going to anyone. Over time a round's melt

@@ -15,6 +15,8 @@ export const CLAIM_CODE = 0xd5;
 /** Second payload byte: a plain claim, or one naming a mint mark. */
 export const KIND_PLAIN = 0x01;
 export const KIND_MARKED = 0x02;
+/** Forge: copper ore into a copper bar (§9). */
+export const KIND_FORGE = 0x03;
 /** Standard relay carries at most 80 bytes of `OP_RETURN` data. */
 export const MAX_PAYLOAD = 80;
 /** Least a claim may melt: Ð 1. */
@@ -22,6 +24,8 @@ export const MIN_MELT = 100_000_000n;
 /** Least a claim output may hold: the dust limit, 子 100,000. */
 export const MIN_CLAIM_OUTPUT = 100_000n;
 export const NO_MARK = '----';
+/** Least a forge may take: Ð 100 of ore. */
+export const MIN_FORGE = 10_000_000_000n;
 
 // ---------------------------------------------------------------- hashing
 
@@ -106,6 +110,44 @@ export function parseClaim(outputs) {
   return { melt: nulls[0].value, mark, note: readNote(rest) };
 }
 
+/**
+ * A forge request (§9), or null: { amount (bigint koinu of ore, 0n = all), note }. Whether the
+ * address has that ore, and (P2PKH) whether input 0 is its signed spend, is the indexer's check.
+ */
+export function parseForge(outputs) {
+  if (!Array.isArray(outputs) || outputs.length < 2) return null;
+  const nulls = outputs.filter((o) => o.script.startsWith('6a'));
+  if (nulls.length !== 1) return null;
+  const out0 = outputs[0];
+  if (!(P2PKH.test(out0.script) || P2SH.test(out0.script)) || out0.value < MIN_CLAIM_OUTPUT) return null;
+  const payload = onePush(nulls[0].script);
+  if (!payload || payload.length < 10 || payload.length > MAX_PAYLOAD) return null;
+  if (payload[0] !== CLAIM_CODE || payload[1] !== KIND_FORGE) return null;
+  const amount = Buffer.from(payload.subarray(2, 10)).readBigUInt64LE();
+  return { amount, note: readNote(payload.subarray(10)) };
+}
+
+/** The OP_RETURN script for a forge of `amount` koinu of ore (0n = all), with an optional note. */
+export function forgeScript(amount = 0n, note = '') {
+  const amt = Buffer.alloc(8);
+  amt.writeBigUInt64LE(amount);
+  const payload = [CLAIM_CODE, KIND_FORGE, ...amt, ...new TextEncoder().encode(note)];
+  if (payload.length > MAX_PAYLOAD) throw new Error('note too long');
+  const push = payload.length <= 0x4b ? [payload.length] : [0x4c, payload.length];
+  return Buffer.from([0x6a, ...push, ...payload]).toString('hex');
+}
+
+/**
+ * Copper ore after one round (§9): every claim but the winner credits its melt to its claim
+ * output's address. `claims` are [{ address, melt }], `winner` the draw's index. Returns a Map.
+ */
+export function oreFromRound(claims, winner, ore = new Map()) {
+  claims.forEach((c, i) => {
+    if (i !== winner) ore.set(c.address, (ore.get(c.address) ?? 0n) + c.melt);
+  });
+  return ore;
+}
+
 /** The data of an `OP_RETURN` script holding exactly one direct or `OP_PUSHDATA1` push, else null. */
 function onePush(scriptHex) {
   const s = Buffer.from(scriptHex, 'hex');
@@ -163,7 +205,7 @@ export function draw({ pow, height, claims }) {
 
 // ---------------------------------------------------------------- casts (§7)
 
-const CAST_RE = /^<!--DOGEBAR 1 ([SGPM]) ([0-9a-f]{8})-->/;
+const CAST_RE = /^<!--DOGEBAR 1 ([SGPMC]) ([0-9a-f]{8})-->/;
 export const CAST_HALLMARK_LEN = 27;
 
 /** The hallmark at the start of a cast's body: { metal code, block } or null. */
@@ -178,6 +220,7 @@ const FINISH = {
   G: ['#ffe58a', '#b8860b', 'GOLD'],
   P: ['#eef2f6', '#7d8a99', 'PLATINUM'],
   M: ['#fff7d6', '#6b6fd8', 'MOON'],
+  C: ['#ffd9c0', '#8a4526', 'COPPER'],
 };
 
 /** A cast's body: hallmark + on-chain SVG art in the metal's finish. */

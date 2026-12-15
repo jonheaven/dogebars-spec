@@ -52,6 +52,13 @@ an ASIC: exactly the junk G5 rules out.
 own clock so there is always a bar coming, and gives everyone a fair way to win them without making
 any inscriptions.
 
+**Copper, added to D.** Most prospectors lose most rounds. Copper gives every melt an outcome without
+touching the draw: losing claims become ore, one ore per koinu melted, kept by the indexer on the
+claim's address. Ore can't be sent, so there is no token to farm or trade, and forging lots of small
+melts into one copper bar is a single small transaction, so the chain carries only the bars people
+choose to make (G5). We rejected striking copper on every block: dealing it out per block gives an
+edge to whoever claims just after a strike or fills empty blocks with small claims (G4).
+
 ## 3. Who gets a struck bar
 
 Once the chain strikes a bar, someone has to receive it. The options:
