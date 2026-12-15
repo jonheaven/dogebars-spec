@@ -154,8 +154,9 @@ A fee of 0 lets any claim carry the mark.
 
 * **Strikes:** height, metal, luck.
 * **Rounds:** claims, total melt, winner (or wild).
-* **Bars:** metal, block, weight, verified mark, engraving, current location (outpoint and offset),
-  cast inscription if any.
+* **Bars:** metal, block, weight, verified mark, engraving, prospector (the address of the winning
+  claim's output 0: who won the bar, which never changes as it is sold), current location (outpoint
+  and offset), cast inscription if any.
 
 Strikes, rounds and draws are pure functions of the chain. Bar locations follow the same rules as
 inscriptions. After a reorganization, recompute the affected strikes, rounds and locations.

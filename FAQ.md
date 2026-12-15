@@ -106,6 +106,13 @@ Up to 78 bytes of anything: a greeting, a joke, a name, a call. It rides on chai
 and if your claim wins, it is engraved on the bar for good. You write the inscription before anyone
 knows the metal: if luck lands a moon on it, your words are on one of the rarest objects on Dogecoin.
 
+**Does the bar show who won it?**
+Yes, as history, not ownership. The address that won it is lettered along the bar's rim, the way a
+coin carries lettering on its edge: "prospected by D8vF…xK7m". It never changes when the bar is
+sold, the same way a first owner or a famous signature stays part of a collectible's story. Sites
+show the winner's live @handle or name beside the address; the art keeps the address, because a
+handle can change hands and a bar is forever. Want your name on the bar itself? Put it in your note.
+
 **Can an engraving be changed or removed?**
 No. It is chain data. A site may choose not to display one it finds offensive, but the engraving
 stays on the bar, and every other site still sees it.
