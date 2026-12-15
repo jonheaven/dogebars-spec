@@ -1,6 +1,7 @@
 # Example bars
 
-Each file is a cast body: the 27-byte hallmark, then the drawing (spec §7). Everything on a bar
+Each file is a cast body: the 27-byte hallmark, then the drawing (spec §7). Like bullion, every word
+is struck into the metal, and everything on a bar
 comes from the chain: its metal and luck from the striking block's proof of work, its block, its
 weight in Ð and 子 (the DOGE melted in its round, and how thick the bar is drawn), the winner's
 engraving, its mint mark, and the address that prospected it, lettered along the rim. Moon bars get
