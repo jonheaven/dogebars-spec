@@ -2,6 +2,13 @@
 
 > Ð is the dog. 子 is the puppy. Melt the puppies, and the chain strikes the metal.
 
+<p align="center">
+  <img src="examples/gold-block-6543210.svg" width="49%" alt="A gold bar engraved with a New Year note, Ð 1,240 melted">
+  <img src="examples/moon-block-6543210.svg" width="49%" alt="A moon bar under a starry sky, Ð 3.15M melted">
+  <img src="examples/platinum-block-6543210.svg" width="49%" alt="A platinum bar struck through the DLOL mint mark">
+  <img src="examples/silver-block-6543210.svg" width="49%" alt="A silver bar, Ð 42 melted">
+</p>
+
 Doge Bars turns Dogecoin's proof of work into precious metal. **The chain strikes the bars**: every
 lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week and 1 moon a year.
 **People prospect for them** by melting DOGE, and each strike draws its winner from everyone who
