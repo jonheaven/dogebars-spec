@@ -2,95 +2,146 @@
 
 **Status:** Launch Draft
 **Chain:** Dogecoin mainnet
-**Built on:** Doginals inscriptions (no new transaction format)
+**Built on:** Dogecoin block headers and Doginals inscriptions (no new transaction format)
 **Protocol fee:** none
 **License:** CC0
 **Name:** working name; the hallmark magic changes with it before launch
-**Why it exists:** [README.md](README.md)
+**Why and lore:** [README.md](README.md)
 
-A Doge Bar is a Doginal of an exact, standard weight: a bar of Dogecoin blockspace. **An open bar
-of weight S kB can be minted once every S blocks**: a 1 kB bar every block, a 256 kB bar every 256
-blocks. Bars issue like DOGE itself, a fixed amount per block forever. Heavier bars are rarer, every
-weight adds the same 1 kB per block on average, and a slot nobody fills never comes back.
+Doge Bars turns Dogecoin's proof of work into precious metal.
 
-Anyone may cast a bar from any site or wallet. Any indexer or marketplace may honor bars. Sites
-that mint may register a **mint mark**, an unforgeable stamp that proves where a bar was made.
-Validity depends only on an inscription's bytes and the transaction that started it, which every
-Doginals indexer already has. Ownership and transfers are ordinary Doginals.
+* **Struck bars** are issued by the chain. When a block's proof of work beats its own target by
+  10,000 times or more, that block strikes a bar of gold, platinum or moon onto its first koinu.
+  No one can mint, claim or bot one. They exist all the way back to 2013 and arrive at a rate set
+  by probability alone.
+* **Cast bars** are made by people. They are inscriptions of an exact weight (1, 10 or 100 kB)
+  carrying proof of work done with Dogecoin's own hash function. Copper takes a CPU, bronze a
+  GPU, silver an ASIC, graded against the network's difficulty. Only the chain strikes gold.
 
-There are two kinds:
-
-* **Open bars:** one per weight per slot of S blocks. Fill and art are free.
-* **Work bars:** numbered pieces of a published work, for example the Dogecoin Core source tree.
-  Each piece exists once.
+Any indexer, marketplace or wallet may honor bars. Nobody runs a mint, owns a registry or
+collects a fee.
 
 ## 1. Terms
 
-* **Body:** the inscription's content bytes, all chunks joined, excluding the content type.
-* **Genesis transaction:** the transaction named by the inscription id `<txid>i<n>`.
-* **Casting coin:** the outpoint spent by the genesis-transaction input whose scriptSig carries
-  this inscription's envelope. It is known before the genesis transaction is signed and can be
-  spent only once.
-* **Completion:** the transaction carrying the body's last chunk: the genesis transaction itself,
-  or the last continuation of a chained Doginal. **Completion order** is block height, then
-  transaction position in the block, then envelope index.
-* **Weights:** `S ∈ {1, 2, 4, 8, 16, 32, 64, 128, 256}` kB. 1 kB is 1,000 bytes.
-* **Heights:** `A₀`, when work and refiner registrations start to count, and `A`, when bars start
-  to count, `A₀ ≤ A`. Both TBD, agreed between the launch indexers before publication.
+* **Koinu (子):** 10⁻⁸ DOGE. Amounts of work are written in koinu: `子 100,000`.
+* **Target:** a block's target, from the compact `bits` in its header.
+* **PoW hash:** `scrypt(header, header, N=1024, r=1, p=1, 32 bytes)` of a block's proof-of-work
+  header, read as a little-endian 256-bit number. The proof-of-work header is the block's own
+  header, or for merge-mined (AuxPoW) blocks, from block 371,337, the parent block's header.
+* **Body**, **genesis transaction**: an inscription's content bytes, and the transaction its id
+  `<txid>i<n>` names.
+* **Casting coin:** the outpoint spent by the genesis-transaction input whose scriptSig carries the
+  inscription's envelope.
+* **Completion:** the transaction carrying the body's last chunk. **Completion order:** block
+  height, then position in the block, then envelope index.
+* **Weights:** `W ∈ {1, 10, 100}` kB, 1 kB = 1,000 bytes. 1 kB is Dogecoin's fee unit; 100 kB is
+  its largest standard transaction.
+* **Heights:** `A₀`, from which work and refiner registrations count, and `A`, from which cast bars,
+  work pieces and struck casts count. `A₀ ≤ A`, both TBD. Struck bars have no activation height.
 
-## 2. The hallmark
+## 2. The metals
 
-Every bar's body MUST begin with a hallmark of exactly **172 ASCII bytes**:
+| Metal | Kind | Requirement | How often |
+| --- | --- | --- | --- |
+| Moon | struck | block luck ≥ 1,000,000 | 1 in 1,000,000 blocks (≈ 1.9 years) |
+| Platinum | struck | block luck ≥ 100,000 | 1 in 100,000 blocks (≈ 69 days) |
+| Gold | struck | block luck ≥ 10,000 | 1 in 10,000 blocks (≈ 7 days) |
+| Silver | cast | assay ≥ Ð 1 (子 100,000,000) | ASIC work |
+| Bronze | cast | assay ≥ 子 100,000 (the dust limit) | GPU work |
+| Copper | cast | assay ≥ 子 1 | CPU work |
+
+Luck and assay are defined in §3 and §5. The frequencies of struck metals follow from the hash
+being uniform below the target: the chance that it is at least `k` times below is exactly `1/k`.
+
+## 3. Struck bars
+
+For every block `h ≥ 1`, let `T` be its target and `P` its PoW hash. Its **luck** is
+`floor(T / max(P, 1))`. A block whose luck is at least 10,000 **struck** a bar:
+
+* **moon** if luck ≥ 1,000,000; else **platinum** if luck ≥ 100,000; else **gold**.
+
+The bar lives on the block's **first koinu**: the first koinu of the block's subsidy, numbered
+`starting_koinu[h]` on the Rare Koinu number line. It belongs to whoever holds that koinu and moves
+with it under ordinal theory (first in, first out). Its name is its metal and block: "the gold bar
+of block 1,234,567".
+
+Struck bars are a pure function of block headers: anyone with a Dogecoin node can list every one
+ever struck. Tracking their owners needs a koinu index. An indexer without one MAY list struck
+bars without owners.
+
+## 4. The hallmark
+
+Every cast bar, work piece and struck cast (§5–§7) is an inscription whose body is exactly
+`W × 1000` bytes and begins with a hallmark of exactly **238 ASCII bytes**:
 
 ```
-<!--DOGEBAR 1 SSS MMMM CCCC…64…CCCC VVVV WWWW…64…WWWW IIII PPPPPP-->
+<!--DOGEBAR 1 K WWW M MMMM C…64 VVVV RRRRRRRR X…64 IIII PPPPPP vvvvvvvv tttttttt bbbbbbbb nnnnnnnn eeeeeeeeeeeeeeee-->
 ```
 
-Fields are separated by one space (0x20). Hex is lowercase. No other bytes, no newline.
+One space between fields, lowercase hex, nothing else.
 
 | Field | Width | Meaning |
 | --- | --- | --- |
-| `DOGEBAR` | 7 | magic |
-| `1` | 1 | hallmark version |
-| `SSS` | 3 | weight in kB, decimal, zero-padded (`001`…`256`) |
-| `MMMM` | 4 | mint mark `[A-Z0-9]{4}`, or `----` for none (§5) |
-| `C…` | 64 | casting coin txid, hex in the usual display order |
-| `VVVV` | 4 | casting coin vout, hex, zero-padded |
-| `W…` | 64 | work: txid of the work's inscription id, or 64 `0`s for an open bar |
-| `IIII` | 4 | work: index `n` of the work's inscription id, hex; `0000` for an open bar |
-| `PPPPPP` | 6 | piece number within the work, hex, from `000000`; `000000` for an open bar |
+| `K` | 1 | kind: `C` cast bar, `W` work piece, `S` struck cast |
+| `WWW` | 3 | weight in kB: `001`, `010` or `100` |
+| `M` | 1 | metal: `C` copper, `B` bronze, `S` silver; `-` for a struck cast |
+| `MMMM` | 4 | mint mark `[A-Z0-9]{4}`, or `----` (§8) |
+| `C…`, `VVVV` | 64, 4 | casting coin: txid (display order), vout (hex) |
+| `RRRRRRRR` | 8 | hex height: the reference block for `C` and `W`; the struck block for `S` |
+| `X…`, `IIII` | 64, 4 | work inscription id: txid and index `n`; zeros unless `K` is `W` |
+| `PPPPPP` | 6 | piece number in the work; zeros unless `K` is `W` |
+| `vvvvvvvv tttttttt bbbbbbbb nnnnnnnn` | 8 each | proof of work: version, time, bits, nonce (hex, big-endian) |
+| `eeee…` | 16 | proof of work: extranonce, 8 bytes |
 
-The hallmark is an HTML/XML comment, so a bar whose remaining body is SVG or HTML still renders.
-The bytes after the hallmark are the **fill**.
+The proof-of-work fields are bytes 183–234 of the body. For `S` they are all zeros. The hallmark is
+an HTML/XML comment, so an SVG or HTML body still renders. The bytes after it are the **fill**.
 
-## 3. Open bars
+## 5. Cast bars
 
-An inscription is a **candidate open bar** of weight `S` when:
+### 5.1 The work
 
-1. Its body is exactly `S × 1000` bytes and `S` is a weight.
-2. The body begins with a well-formed hallmark whose `SSS` equals `S`.
-3. The hallmark's casting coin (`C`, `V`) equals the inscription's casting coin.
-4. The work fields are all zero.
-5. Its completion is at height `A` or later.
+A cast bar carries proof of work in an 80-byte header laid out exactly like a Dogecoin block
+header, so the same software and machines that mine Dogecoin can mine bars:
 
-The **slot** of a candidate is `S × floor(h / S)`, where `h` is its completion height: one block for
-1 kB bars, 256 blocks (about four hours) for 256 kB bars. A candidate is an **open bar** when it is
-the first candidate of weight `S` in its slot, in completion order. Every other candidate is a plain
-inscription.
+```
+K      = sha256d(body without bytes 183–234)          every byte but the proof-of-work fields
+prev   = sha256d(casting txid, 32 bytes internal order ‖ vout, 4 bytes LE)
+root   = sha256d(K ‖ extranonce)
+header = version LE32 ‖ prev ‖ root ‖ time LE32 ‖ bits LE32 ‖ nonce LE32
+P      = PoW hash of header (§1)
+```
 
-So every open bar is named by its weight and slot: "the 1 kB bar of block 6,543,210", "the 256 kB
-bar of 6,543,104". Rule 3 stops copies: a body inscribed again names a coin the new inscription did
-not spend.
+`version`, `time` and `bits` are free; miners SHOULD put the reference block's bits in `bits`.
 
-Issuance per weight is at most 1,440 / S bars a day. Open bars of all weights together add at most
-9 kB per block on average to the chain.
+The **assay** is the work's share of a block's work at the reference height, priced at the
+Ð 10,000 block reward:
 
-## 4. Works
+```
+assay = floor(T_ref × 1,000,000,000,000 / max(P, 1))   koinu
+```
 
-### 4.1 Publishing a work
+where `T_ref` is the target of the reference block `R`.
 
-A work is an inscription with content type `application/json`, completed at height `A₀` or later,
-whose body is one JSON object:
+### 5.2 Validity
+
+An inscription is a **cast bar** when:
+
+1. Its body is exactly `W × 1000` bytes and begins with a well-formed hallmark with kind `C`,
+   weight `W` and zero work fields.
+2. The hallmark's casting coin is the inscription's casting coin.
+3. Its completion is at height `A` or later, and `R` is below the completion height by at most
+   1,440 blocks (one day).
+4. Its assay reaches its metal: 子 1 for copper, 子 100,000 for bronze, 子 100,000,000 for silver.
+
+There is no limit on how many cast bars exist: each costs its work and its fees. A bar that fails
+any rule is a plain inscription. Rule 2 and `prev` make the work specific to one coin, so copies
+are not bars; rule 3 stops work done against an old, easier target.
+
+## 6. Works
+
+### 6.1 Publishing a work
+
+A work is an inscription of content type `application/json`, completed at `A₀` or later:
 
 ```json
 {
@@ -98,106 +149,98 @@ whose body is one JSON object:
   "op": "work",
   "name": "Dogecoin Core 1.14.9 source",
   "type": "application/gzip",
+  "metal": "B",
   "length": 4718230,
   "sha256": "<64 hex: SHA-256 of the whole work>",
-  "pieces": [[256, "<64 hex>"], [256, "<64 hex>"], [32, "<64 hex>"]]
+  "pieces": [[100, "<64 hex>"], [100, "<64 hex>"], [10, "<64 hex>"]]
 }
 ```
 
-It is a **valid work** when:
+It is valid when `p`/`op` match; `name` has 1–200 characters and `type` at most 100; `metal`, if
+present, is `C`, `B` or `S` (default `C`); `pieces` has 1–4,096 entries `[W, h]` with `W` a weight
+and `h` 64 lowercase hex; `length` is from 1 to the total fill capacity; `sha256` is 64 lowercase
+hex. Unknown keys are ignored. A work never changes.
 
-* `p` is `"dogebar"` and `op` is `"work"`;
-* `name` is a string of 1–200 characters and `type` a string of at most 100;
-* `pieces` has 1–4,096 entries, each `[S, h]`, where `S` is a weight and `h` is 64 lowercase hex;
-* `length` is an integer from 1 to the sum of the pieces' fill lengths (§4.2);
-* `sha256` is 64 lowercase hex.
+Piece `k` has a fill of exactly `W_k × 1000 − 238` bytes. The work's bytes are split into fills in
+order, the last padded with zero bytes; `h_k` is the SHA-256 of fill `k`. The whole work is the
+fills joined in order, truncated to `length`, with SHA-256 `sha256`.
 
-Unknown keys are ignored. A work is identified by its inscription id and never changes. Anyone may
-publish any work; two works with the same content are two different works.
+### 6.2 Work pieces
 
-### 4.2 Pieces
+An inscription is **piece `k` of work `X`** when:
 
-Piece `k` of a work has weight `S_k` and a fill of exactly `S_k × 1000 − 172` bytes. The work's
-bytes are split into fills in order and the last fill is padded with zero bytes. `h_k` is the
-SHA-256 of piece `k`'s fill. The **whole work** is the fills joined in order and truncated to
-`length`; its SHA-256 is `sha256`. Indexers SHOULD mark a work complete, with this hash checked,
-once every piece is cast.
+1. Rules 1–4 of §5.2 hold, with kind `W` instead of `C` and the work fields naming `X` and `k`.
+2. `X` is a valid work completed before this inscription's genesis transaction.
+3. `k` is below the number of pieces, `W` equals `W_k`, the metal is at least the work's metal, and
+   SHA-256 of the fill equals `h_k`.
+4. It is the first inscription meeting 1–3 for `(X, k)`, in completion order.
 
-### 4.3 Work bars
+The work's metal makes a contested piece cost real work to take.
 
-An inscription is a **work bar** for piece `k` of work `W` when:
+## 7. Struck casts
 
-1. Rules 1–3 and 5 of §3 hold.
-2. The hallmark names a valid work `W` completed before this inscription's genesis transaction.
-3. `k` is less than the number of pieces, `S` equals `S_k`, and SHA-256 of the fill equals `h_k`.
-4. It is the first inscription meeting 1–3 for that `(W, k)`, in completion order.
+The holder of a struck bar may give it art that any Doginals explorer shows. An inscription is the
+**struck cast** of block `B` when:
 
-Work bars do not use a block's open-bar slots. Starting a chained Doginal reserves nothing:
-whoever gets all the bytes on chain first holds the piece. Later correct copies are not bars;
-indexers MAY label them "uncounted copy".
+1. Its body is exactly `W × 1000` bytes and begins with a well-formed hallmark with kind `S`, metal
+   `-`, `R = B`, and zero work and proof-of-work fields.
+2. The hallmark's casting coin is the inscription's casting coin, and its completion is at `A` or later.
+3. Block `B` struck a bar (§3).
+4. The inscription was made on block `B`'s first koinu.
+5. It is the first inscription meeting 1–4 for `B`, in completion order.
 
-## 5. Mint marks
+Rule 4 needs a koinu index. The struck cast travels with the koinu, so it never separates from the bar.
 
-### 5.1 Refiners
+## 8. Mint marks
 
-A site, wallet or person that casts bars for others may register as a **refiner** with an
-inscription of content type `application/json`, completed at height `A₀` or later:
+A site or person that casts bars for others may register as a **refiner** with an inscription of
+content type `application/json`, completed at `A₀` or later:
 
 ```json
 { "p": "dogebar", "op": "refiner", "mark": "DLOL", "pay": "D…", "fee": "50000000" }
 ```
 
-* `mark`: 4 characters `[A-Z0-9]`.
-* `pay`: a Dogecoin mainnet address.
-* `fee`: koinu, a decimal string from `0` to 18 digits.
+`mark` is 4 characters `[A-Z0-9]`, `pay` a Dogecoin mainnet address, `fee` a decimal string of
+koinu (0 to 18 digits). The first valid registration of a mark, in completion order, owns it
+forever.
 
-The first valid registration of a mark, in completion order, owns it forever. Later registrations
-of the same mark are ignored. A refiner who wants new terms registers a new mark.
+A bar's mark is **verified** when the hallmark names a refiner registered before the bar's genesis
+transaction and the genesis transaction's outputs pay that refiner's `pay` address at least `fee`
+koinu in total. Otherwise the mark counts as `----`. A mark never affects whether a bar is valid.
 
-### 5.2 Verified marks
+## 9. What an indexer records
 
-A bar's mint mark is **verified** when the hallmark's `MMMM` names a refiner registered before the
-bar's genesis transaction, and the outputs of the genesis transaction pay that refiner's `pay`
-address at least `fee` koinu in total. Otherwise the bar is still a bar and its mark counts as
-`----`.
+* **Struck bars:** block, metal, luck, first koinu; with a koinu index, its location and owner.
+* **Cast bars:** weight, metal, assay, verified mark, reference height, completion height.
+* **Work pieces:** as cast bars, plus work and piece. A work is complete once every piece exists.
+* **Struck casts:** block and inscription.
 
-The fee is the proof: a mark cannot be stamped without paying the refiner who owns it. Each site
-earns its own fee for its own work. The protocol takes nothing, and a mark never affects whether a
-bar is valid or which bar wins a slot.
+Owners, transfers, listings and sales are ordinary Doginals (and, for struck bars, ordinary koinu
+tracking). Bars never change a balance. Two indexers can only disagree about which inscriptions are
+bars, and §3–§8 decide that from chain data. After a reorganization, re-run the first-wins rules
+for the affected works and struck blocks.
 
-## 6. What an indexer records
+## 10. Recommendations (informative)
 
-For each bar, from data it already has:
+* **Art.** A cast bar's metal is chosen before mining, so its art SHOULD show the finish: copper,
+  bronze or silver, with its weight and mark. The block and assay are only known later:
+  marketplaces show them beside the art. Pad to the exact weight with a comment; base64 noise is
+  safe inside an XML comment because it contains no `--`.
+* **Mining.** Copper is a minute or two of browser work at today's difficulty. GPU and ASIC miners
+  can mine bars through a stratum bridge: `coinb1 = K`, `coinb2` empty, `extranonce1 ‖ extranonce2`
+  = the 8-byte extranonce, no merkle branch, `prevhash = prev`. Every metal's work scales with
+  Dogecoin's difficulty, the way mining itself does.
+* **Mempool.** Doginals data sits in scriptSigs that signatures don't cover. A node that altered a
+  bar's bytes in flight would break its proof of work, so mint sites SHOULD broadcast through
+  several nodes.
+* **Markets.** Struck bars are unique (one per block). Cast bars of one weight and metal are
+  interchangeable: marketplaces MAY show floors and take bids per weight and metal.
+* **Works worth casting.** Only works the caster may publish: Dogecoin Core (MIT), public-domain
+  texts, the caster's own art and music.
 
-* kind (`open` or `work`), weight, casting coin, verified mint mark;
-* open bars: the slot (the bar's name);
-* work bars: the work id and piece number.
+## 11. Reference
 
-Bars add no transfer rules and can never change a balance. Two indexers can only disagree about
-which inscriptions are bars, and §3–§5 decide that from chain data alone.
-
-Reorganizations: bar status follows the inscription. A reorg that moves or removes a completion
-re-runs the first-wins rules for the affected slots and pieces.
-
-## 7. Recommendations (informative)
-
-* **Rendering.** An open bar SHOULD carry an SVG or HTML fill that draws a bar with its weight,
-  casting coin and mark, so any Doginals explorer shows it with no bar support. The slot is not
-  known until the bar completes, so it is never in the art: marketplaces show it beside the bar. Pad with a comment of filler to the exact size; base64 noise is safe inside an XML
-  comment because it contains no `--`. Marketplaces SHOULD draw work bars from the hallmark and the
-  work's name, since a work's fill is raw data.
-* **Contending for a slot.** Before broadcasting, a minting site SHOULD check the mempool and the
-  current slot for another candidate of the same weight. A losing candidate is a plain inscription
-  and its fees are spent. A 256 kB bar is about 175 chained transactions and nodes relay at most 25
-  unconfirmed in a chain, so it completes over several blocks; its 256-block slot leaves room for
-  that, but a caster should start early in the slot.
-* **Markets.** Bars of one weight are interchangeable as blockspace. Marketplaces MAY take bids for
-  "any 1 kB bar", show a floor per weight, and filter by slot and mark.
-* **Works worth casting.** Only works the caster may legally publish: Dogecoin Core (MIT),
-  public-domain texts, and the caster's own art and music.
-
-## 8. Reference
-
-`reference/dogebar.mjs` (no dependencies) makes and checks hallmarks, builds open bars of exact
-size, splits a file into a work, parses refiner registrations, and classifies an inscription.
-`reference/vectors.json` holds test vectors; `node reference/check.mjs` runs them.
+`reference/dogebar.mjs` (no dependencies; Node's built-in scrypt) computes struck bars, builds
+and mines cast bars and work pieces, makes struck casts, parses works and refiners, and classifies
+inscriptions. `node reference/check.mjs` runs `reference/vectors.json`. Example bars:
+[examples/](examples/).
