@@ -71,6 +71,28 @@ for good. That turns each round into a small custom mint of your own:
 * **Nobody's permission.** The engraving is chain data. Every explorer, wallet and marketplace that
   reads Doge Bars shows the same words on the same bar.
 
+## Why it lasts
+
+A Doge Bar is not a promise from a company. Everything that makes it valuable is a property of
+Dogecoin itself:
+
+* **Nobody can print one.** Only proof of work strikes bars, the same hashpower that secures every
+  DOGE. No team, site or indexer decides when a bar exists, what metal it is, or how many there are.
+* **Nobody can take one.** A bar is one koinu in your own wallet. No site can freeze it and no indexer
+  can move it: any indexer rebuilds every bar from the chain alone and gets the same answer.
+* **Nobody can erase it.** The strike, the burn, the note and every hand the bar passes through are in
+  Dogecoin's chain, copied on thousands of nodes and running since 2013. They outlast any website.
+* **Nobody can stop you.** A claim is one ordinary transaction any wallet can build. Sites may add a
+  mint mark; none can refuse your claim, and one that hides an engraving cannot remove it from the
+  chain.
+* **The price is proof.** Every won bar carries the DOGE melted for it, provably destroyed and paid to
+  nobody. What the crowd burned is what the bar weighs.
+* **The odds are public.** Each metal's chance is fixed by math (a block reaches luck `k` with chance
+  exactly `1/k`), and your share of a round's melt is your chance to win it. Sites SHOULD show both
+  before anyone melts.
+* **It's Doge's own story.** Struck by Dogecoin since 2013, stamped with Kabosu, engraved by the
+  people who won them. To the moon, then to Mars.
+
 ## What you see, step by step
 
 1. On a Doge Bars site you press **Prospect**, choose how much to melt, say Ð 10, and write a note

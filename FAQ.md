@@ -44,6 +44,25 @@ each and one of them wins, the bar weighs Ð 1,240. Heavier bars are drawn thick
 
 ## Burning
 
+**Isn't this just fake value?**
+Every part of a bar is a fact anyone can check on Dogecoin: the block that struck it, its luck, the
+DOGE destroyed for it, who won it, the words on it, and every wallet it has passed through. No company
+issues it, so no company can go away and take it with it; no site can freeze it; no one can print
+another. Whether a bar is worth more than its melt is up to the people who want it, like any
+collectible, but nothing about it is made up.
+
+**What are my odds?**
+Exact, and public. Each strike's metal comes from block luck alone: of every 10,000 strikes, about
+9,583 are silver, 357 gold, 58 platinum, 0.6 moon and 0.5 Mars. Your chance to win a strike is your
+melt divided by the round's total melt. Sites show both before you melt. Lose, and your melt
+becomes copper ore.
+
+**I burned DOGE with a message before launch. Does it count?**
+No. Only claims count: a burn whose message starts with the Doge Bars code (`d5`), sent from the
+activation height on. Otherwise every old burn, accidental or for another protocol, would be in the
+draw without anyone choosing it. Your earlier burn is still on chain forever, and burn boards still
+show it. From launch, sites like TagTube can make any burn of Ð 1 or more a claim with one checkbox.
+
 **Isn't burning DOGE a waste?**
 It is the point. A bar is worth something for the same reason a block is: it provably cost something
 real to make. A free bar would be worth nothing. The weight on every bar is public proof of what the

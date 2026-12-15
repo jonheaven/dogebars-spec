@@ -208,7 +208,10 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
 
 ## 11. Notes (informative)
 
-* **Odds.** About one round an hour. A claim's chance is its share of that round's melt.
+* **Odds.** About one round an hour. A claim's chance is its share of that round's melt. Given a
+  strike, its metal is silver, gold, platinum, moon or Mars with chance about 95.83%, 3.57%, 0.58%,
+  0.0061% and 0.0053% (from `60 / minimum luck` for each metal and the one above it). Sites SHOULD
+  show these odds and the prospector's current share before a claim is sent.
 * **Withholding.** A miner who finds a striking block learns its draw first. Throwing the block away
   (Ð 10,000 plus fees) does not redraw that bar: the strike is gone, and the round stays open for the
   next strike, which is almost always silver. Withholding cannot win a miner a gold, platinum, moon or Mars
