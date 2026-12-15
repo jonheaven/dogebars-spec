@@ -207,6 +207,23 @@ export function draw({ pow, height, claims }) {
   return claims.length - 1;
 }
 
+// ---------------------------------------------------------------- fineness (§11, informative)
+
+/**
+ * Fineness of a struck bar: how deep its luck went into its metal's band, 900.0 to 999.9.
+ * `luck` is a bigint (or number); returns null for luck below silver.
+ */
+export function fineness(luck) {
+  const l = Number(luck);
+  const asc = METALS.slice().reverse(); // silver first
+  const i = asc.findLastIndex((m) => l >= Number(m.minLuck));
+  if (i < 0) return null;
+  const lo = Number(asc[i].minLuck);
+  const hi = i + 1 < asc.length ? Number(asc[i + 1].minLuck) : lo * 10;
+  const t = Math.min(1, Math.log(l / lo) / Math.log(hi / lo));
+  return Math.min(999.9, Math.floor(10 * (900 + 100 * t)) / 10);
+}
+
 // ---------------------------------------------------------------- casts (§7)
 
 const CAST_RE = /^<!--DOGEBAR 1 ([SGPMRC]) ([0-9a-f]{8})-->/;

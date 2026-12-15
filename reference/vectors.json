@@ -521,5 +521,52 @@
    }
   }
  ],
+ "fineness": [
+  {
+   "note": "silver at its floor",
+   "luck": "60",
+   "expect": 900
+  },
+  {
+   "note": "silver one short of gold",
+   "luck": "1439",
+   "expect": 999.9
+  },
+  {
+   "note": "gold at its floor",
+   "luck": "1440",
+   "expect": 900
+  },
+  {
+   "note": "gold, luck 2,113",
+   "luck": "2113",
+   "expect": 919.7
+  },
+  {
+   "note": "platinum, luck 18,402",
+   "luck": "18402",
+   "expect": 915.2
+  },
+  {
+   "note": "moon, luck 731,904",
+   "luck": "731904",
+   "expect": 943.6
+  },
+  {
+   "note": "Mars, luck 1,184,220",
+   "luck": "1184220",
+   "expect": 902.2
+  },
+  {
+   "note": "Mars at ten times its floor: capped",
+   "luck": "11232000",
+   "expect": 999.9
+  },
+  {
+   "note": "below silver: none",
+   "luck": "59",
+   "expect": null
+  }
+ ],
  "refiner": "7b2270223a22646f6765626172222c226f70223a22726566696e6572222c226d61726b223a22444c4f4c222c22706179223a2244313131313131313131313131313131313131313131313131313131313131313131222c22666565223a223530303030303030227d"
 }

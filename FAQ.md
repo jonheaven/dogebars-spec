@@ -171,6 +171,13 @@ Casting inscribes the bar's art onto the bar's own koinu, paid by the owner: abo
 art reuses the Kabosu face already inscribed on Dogecoin. Once cast, every Doginals explorer and NFT
 market can show and trade it, even ones that have never heard of Doge Bars.
 
+**What do the stamps and "999.9" on a bar mean?**
+The tile is the bar's element, as on bullion: Ag for silver, Au for gold, Pt for platinum, Fe·Ni
+for the meteorite-iron moon, Fe for Mars, Cu for copper. The number under it is the bar's
+**fineness**, and it comes from the chain: how deep its luck went into its metal, from 900.0 just
+past the line to 999.9 a hair short of the next metal. A 999.9 gold bar nearly struck platinum, and
+about one silver bar a year is that fine. It's the bar's luck said another way, so nobody can fake it.
+
 **So it is an NFT collection?**
 A collection with no creator. Nobody decides what is in it: an inscription is a Doge Bar only if it
 is the first cast sitting on a real bar's koinu, and every indexer agrees on that list. Nobody can

@@ -212,6 +212,15 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
   strike, its metal is silver, gold, platinum, moon or Mars with chance about 95.83%, 3.57%, 0.58%,
   0.0061% and 0.0053% (from `60 / minimum luck` for each metal and the one above it). Sites SHOULD
   show these odds and the prospector's current share before a claim is sent.
+* **Fineness.** Renderers MAY stamp a struck bar with a fineness, read like bullion's: how deep its
+  luck `L` went into its metal's band, from that metal's minimum `lo` to the next metal's `hi` (for
+  Mars, `hi = 10 × lo`): `min(999.9, floor(10 × (900 + 100 × ln(L / lo) / ln(hi / lo))) / 10)`, in
+  double precision. A 999.9 gold bar came within a hair of platinum. Fineness is the luck restated, not
+  a rule: it never affects a claim, a draw or a bar. About 1 silver bar in 800 is 999.0 or finer, and 1
+  in 7,500 is 999.9. Copper has no luck and no fineness.
+* **Stamps.** Renderers MAY stamp each bar's element (Ag 47, Au 79, Pt 78; moon bars Fe·Ni 26·28,
+  meteorite iron-nickel; Mars Fe 26; copper Cu 29) and, on moon and Mars bars, the astronomical
+  symbols ☽ and ♂ (♂ is also alchemy's sign for iron).
 * **Withholding.** A miner who finds a striking block learns its draw first. Throwing the block away
   (Ð 10,000 plus fees) does not redraw that bar: the strike is gone, and the round stays open for the
   next strike, which is almost always silver. Withholding cannot win a miner a gold, platinum, moon or Mars

@@ -2,7 +2,7 @@
 // node reference/check.mjs --write   regenerates vectors.json (deterministic)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { claimScript, draw, forgeScript, makeCast, oreFromRound, parseCast, parseClaim, parseForge, parseRefiner, strikeFromHash } from './dogebar.mjs';
+import { claimScript, draw, fineness, forgeScript, makeCast, oreFromRound, parseCast, parseClaim, parseForge, parseRefiner, strikeFromHash } from './dogebar.mjs';
 
 const file = fileURLToPath(new URL('./vectors.json', import.meta.url));
 const toHex = (b) => Buffer.from(b).toString('hex');
@@ -12,7 +12,7 @@ const SH = 'a914' + '22'.repeat(20) + '87';
 const D1 = 100_000_000n;
 
 function build() {
-  const v = { strikes: [], claims: [], draws: [], casts: [], forges: [], ore: [] };
+  const v = { strikes: [], claims: [], draws: [], casts: [], forges: [], ore: [], fineness: [] };
 
   const T = 1n << 220n;
   for (const [note, luck, expect] of [
@@ -87,6 +87,20 @@ function build() {
   const ore = oreFromRound(round.map((c) => ({ ...c, melt: BigInt(c.melt) })), 1);
   v.ore.push({ note: 'losers keep their melt as ore; the winner (index 1) earns none', claims: round, winner: 1, expect: Object.fromEntries([...ore].map(([a, k]) => [a, k.toString()])) });
 
+  for (const [note, luck] of [
+    ['silver at its floor', 60n],
+    ['silver one short of gold', 1_439n],
+    ['gold at its floor', 1_440n],
+    ['gold, luck 2,113', 2_113n],
+    ['platinum, luck 18,402', 18_402n],
+    ['moon, luck 731,904', 731_904n],
+    ['Mars, luck 1,184,220', 1_184_220n],
+    ['Mars at ten times its floor: capped', 11_232_000n],
+    ['below silver: none', 59n],
+  ]) {
+    v.fineness.push({ note, luck: luck.toString(), expect: fineness(luck) });
+  }
+
   for (const code of ['S', 'G', 'P', 'M', 'R', 'C']) {
     v.casts.push({ body: toHex(makeCast({ code, block: 6_543_210, weightKoinu: 4_200_000_000n })), expect: { code, block: 6_543_210 } });
   }
@@ -128,6 +142,7 @@ if (process.argv.includes('--write')) {
     const got = oreFromRound(o.claims.map((c) => ({ ...c, melt: BigInt(c.melt) })), o.winner);
     check(JSON.stringify(Object.fromEntries([...got].map(([a, k]) => [a, k.toString()]))) === JSON.stringify(o.expect), `ore: ${o.note}`);
   }
+  for (const f of v.fineness) check(fineness(BigInt(f.luck)) === f.expect, `fineness: ${f.note}`);
   for (const c of v.casts) check(JSON.stringify(parseCast(fromHex(c.body))) === JSON.stringify(c.expect), `cast: ${c.expect?.code ?? 'bad'}`);
   check(parseRefiner(fromHex(v.refiner), 'application/json')?.mark === 'DLOL', 'refiner');
   console.log(fail ? `${fail} of ${total} failed` : `all ${total} vectors pass`);
