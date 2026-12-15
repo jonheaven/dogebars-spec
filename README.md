@@ -4,13 +4,14 @@
 
 <p align="center">
   <img src="examples/gold-block-6543210.svg" width="49%" alt="A gold bar engraved with a New Year note, Ð 1,240 melted">
-  <img src="examples/moon-block-6543210.svg" width="49%" alt="A moon bar under a starry sky, Ð 3.15M melted">
+  <img src="examples/mars-block-6543210.svg" width="49%" alt="A Mars bar under the red planet, Ð 6.9M melted">
   <img src="examples/platinum-block-6543210.svg" width="49%" alt="A platinum bar struck through the DLOL mint mark">
   <img src="examples/silver-block-6543210.svg" width="49%" alt="A silver bar, Ð 42 melted">
 </p>
 
 Doge Bars turns Dogecoin's proof of work into precious metal. **The chain strikes the bars**: every
-lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week and 1 moon a year.
+lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week, a moon every two
+years and a Mars bar once per Mars launch window.
 **People prospect for them** by melting DOGE, and each strike draws its winner from everyone who
 melted since the last one. The bar lands in the winner's wallet. An open protocol with no owner, no
 mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Why every rule is the way it is,
@@ -32,7 +33,8 @@ Nobody can plan that. No pool, no bot, no whale. It is pure luck, spread fairly 
 hashpower in the world, and it has been happening since December 2013.
 
 **Those blocks strike bars**: silver for an hour's luck, gold for a day's, platinum for a week's,
-moon for a year's.
+moon for a year's, and **Mars** for the luck of a whole Mars window, the 780 days between launches
+from Earth to Mars. Doge went to the moon. The Mars bar is where it goes next.
 
 **Prospectors melt DOGE to win them.** A claim is one small transaction that destroys at least Ð 1
 (it sends it to an `OP_RETURN`, which nobody can ever spend). When the next lucky block arrives, its
@@ -49,7 +51,7 @@ a burn anyone can read and a ticket in the draw. If it wins, the words are engra
 Every claim ends in a bar or in ore toward one.
 
 Before launch, and whenever nobody claims, bars stay with the miner who struck them: the **wild
-bars**. About 100,000 silver, 3,900 gold, 630 platinum and 12 moon bars were struck between 2013
+bars**. About 100,000 silver, 3,900 gold, 630 platinum, 7 moon and 6 Mars bars were struck between 2013
 and today. Some sit with mining pools. Some were spent long ago and travel through wallets that
 don't know they carry gold. Some are in wallets nobody will ever open again.
 
@@ -59,7 +61,7 @@ Every claim can carry up to 78 bytes of your own words, and the bar that wins is
 for good. That turns each round into a small custom mint of your own:
 
 * **You write the inscription before the metal exists.** Nobody knows whether the next strike is a
-  silver bar or the once-a-year moon. Write something worth keeping, and if luck lands a moon on it,
+  silver bar or a Mars bar. Write something worth keeping, and if luck lands Mars on it,
   your words are on one of the rarest objects on Dogecoin.
 * **Grails get made, not bought.** A gold bar engraved "much wow 2027" from the first block of the
   year, a moon bar that says "i told you so" at the top of a cycle: the words and the moment make the
@@ -91,7 +93,8 @@ exactly `1/k`. With 1,372 blocks a day (Dogecoin's rate in December 2026):
 | Silver | 60 or more | 22 a day | ~8,000 | ~103,800 |
 | Gold | 1,440 or more | 6 a week | ~300 | ~3,870 |
 | Platinum | 10,080 or more | 1 a week | ~49 | ~632 |
-| Moon | 525,600 or more | 1 a year | ~1 | ~12 |
+| Moon | 525,600 or more | 1 every 2 years | ~0.5 | ~7 |
+| Mars | 1,123,200 or more | 1 per Mars window | ~0.45 | ~6 |
 
 (Each metal counts only the blocks that miss the next metal up.) The "already struck" column is the
 expectation over 6.5 million blocks; the exact list comes from scanning the chain.
@@ -104,8 +107,8 @@ a day, so even a few hundred claims a day is a lot of new activity without filli
 **Who issues them?** Dogecoin's proof of work. No team decides when a bar exists, what metal it is,
 or how many there are.
 
-**How is supply controlled?** By probability, forever. About 8,000 silver, 300 gold, 49 platinum and
-one moon a year, whatever anyone does. Melting more DOGE doesn't make more bars; it makes the same
+**How is supply controlled?** By probability, forever. About 8,000 silver, 300 gold and 49 platinum a
+year, a moon every two years and a Mars bar every Mars window, whatever anyone does. Melting more DOGE doesn't make more bars; it makes the same
 bars heavier.
 
 **How do you stop bots?** You can't bot luck. The only way to strike more bars is to mine Dogecoin.
@@ -158,7 +161,7 @@ one-of-a-kind pieces), from one operator's mint and marketplace.
 | Who issues them | The mint, on demand | The chain, by block luck | Can't be botted, premined or printed |
 | Supply | Unlimited Classic and White Noise; finite Engraved | ~8,000 a year, fixed by probability | Scarcity comes from the chain, not from a team |
 | How you get one | Pay the mint, get a bar | Melt DOGE, win the next strike; or buy one | Turns issuance into an event every hour |
-| Grades | Size (1–256 kB) | Metal by luck: silver, gold, platinum, moon | Rarity people grasp at a glance, on Dogecoin's own clock |
+| Grades | Size (1–256 kB) | Metal by luck: silver, gold, platinum, moon, Mars | Rarity people grasp at a glance, on Dogecoin's own clock |
 | What it is on chain | An inscription of exact size | A koinu, plus an optional cast inscription | Only bars someone cares about get inscribed |
 | Self-reference | Each bar names its sat | Each bar is its koinu; a cast names its block and sits on the bar | Same anti-copy idea |
 | Art | On chain, draws its sat number | On chain SVG: metal, block, weight in Ð and 子, mark, the winner's engraving, and the Kabosu face struck in by recursion to its existing inscription | Same: the art is the inscription |
@@ -174,9 +177,10 @@ Where it doesn't need to differ, it doesn't: on-chain art, no protocol fee, sign
   functions of the chain.
 * **Casey Rodarmor:** bearer assets on L1, ordinal theory for luck. A bar is a koinu, like a rare sat;
   casting is a plain Doginal.
-* **CZ:** liquidity and standards. Four metals, deep markets, one open standard means one market.
-* **Elon:** fun and Doge-native. Actual Dogecoin gold, a moon metal, a draw every hour, and a story
-  anyone gets in one sentence.
+* **CZ:** liquidity and standards. Five metals, deep markets, one open standard means one market.
+* **Elon:** fun and Doge-native. Actual Dogecoin gold, meteorite moon bars, and a Mars bar struck only
+  once per Mars launch window: Doge to the moon, then to Mars. A draw every hour, and a story anyone
+  gets in one sentence.
 
 ## Two mints, one market
 

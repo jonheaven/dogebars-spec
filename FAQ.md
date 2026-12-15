@@ -7,9 +7,21 @@ The questions people ask, from first-timers, skeptics and builders. The rules ar
 ## The basics
 
 **What is a Doge Bar?**
-A bar of silver, gold, platinum or moon struck by Dogecoin itself. When a block's winning hash beats
-its target 60, 1,440, 10,080 or 525,600 times over (Dogecoin's hour, day, week and year in blocks),
-that block strikes a bar. About 22 silver a day, 6 gold a week, 1 platinum a week and 1 moon a year.
+A bar of silver, gold, platinum, moon or Mars struck by Dogecoin itself. When a block's winning hash beats
+its target 60, 1,440, 10,080, 525,600 or 1,123,200 times over (Dogecoin's hour, day, week and year in
+blocks, and the 780 days between Mars launch windows), that block strikes a bar. About 22 silver a
+day, 6 gold a week, 1 platinum a week, a moon every two years and a Mars bar every Mars window.
+
+**What are moon and Mars bars made of?**
+A moon bar is meteorite iron: metal that cooled over millions of years in space into a crosshatch
+crystal (the Widmanstätten pattern) that never forms on Earth, so nobody can fake it, just like the
+luck that strikes the bar. A Mars bar is Martian iron, red as the planet. Platinum is the metal
+asteroid miners go for. Doge went to the moon; Mars is where it goes next.
+
+**Yes, a Mars bar.**
+The top bar strikes when a block's luck covers 780 days of blocks: one Mars synodic period, the gap
+between launch windows from Earth to Mars. About six were struck since 2013, and one more comes
+about every 26 months. "The Mars bar of block 6,612,480."
 
 **Do I have to mine?**
 No. Miners mine Dogecoin as they always do. You prospect: you send one transaction that melts some
@@ -69,7 +81,7 @@ however you split it, so a person and a bot with the same DOGE get exactly the s
 It is a contest with a collectible at the end. You play against the other prospectors, not a house:
 nobody takes a cut of the melt, so there is no house edge going to anyone. Over time a round's melt
 tends toward what bars are worth to the people playing, so the melt is the crowd's own price for new
-bars. Most rounds strike silver; some strike gold; one a year strikes the moon, and it can land on a
+bars. Most rounds strike silver; some strike gold; once in a Mars window one strikes Mars, and it can land on a
 Ð 1 claim.
 
 ## Fair play
@@ -89,7 +101,7 @@ The striking block's hash both strikes the bar and picks the winner, and the min
 hash by finding the block. Claims in the striking block wait for the next round, so the miner cannot
 slip one in after seeing it. Throwing the block away costs Ð 10,000 plus fees and does not redraw
 the bar: the strike is simply gone, and the next one is almost always silver. Withholding can never
-win a miner a gold or moon bar it lost.
+win a miner a gold, moon or Mars bar it lost.
 
 **Can the site I use cheat?**
 No. The site builds an ordinary transaction that your wallet shows you before you sign, and the draw
@@ -115,7 +127,7 @@ verified bar, not a lookalike.
 **What can I write?**
 Up to 78 bytes of anything: a greeting, a joke, a name, a call. It rides on chain with your melt,
 and if your claim wins, it is engraved on the bar for good. You write the inscription before anyone
-knows the metal: if luck lands a moon on it, your words are on one of the rarest objects on Dogecoin.
+knows the metal: if luck lands Mars on it, your words are on one of the rarest objects on Dogecoin.
 
 **Does the bar show who won it?**
 Yes, as history, not ownership. The address that won it is lettered along the bar's rim, the way a
@@ -149,7 +161,7 @@ engraving and mint mark.
 **Why would anyone pay for one?**
 Fixed supply set by mathematics, a public price paid to nobody, a moment in Dogecoin's history, and
 often words someone chose for it. A gold bar engraved "much wow 2027" from the first block of the
-year, or the year's only moon, is a story anyone can verify.
+year, or the only Mars bar of a launch window, is a story anyone can verify.
 
 ## For sites, wallets and indexers
 

@@ -3,9 +3,13 @@ import { createHash, scryptSync } from 'node:crypto';
 
 // ---------------------------------------------------------------- constants
 
-/** Struck metals by block luck, on Dogecoin's clock: an hour, a day, a week, a year of blocks. */
+/**
+ * Struck metals by block luck, on Dogecoin's clock: an hour, a day, a week, a year of blocks, and
+ * 780 days (one Mars synodic period, the gap between Earth–Mars launch windows).
+ */
 export const METALS = [
-  { code: 'M', name: 'moon', minLuck: 525_600n }, //  ~1 a year
+  { code: 'R', name: 'mars', minLuck: 1_123_200n }, // ~1 per Mars window
+  { code: 'M', name: 'moon', minLuck: 525_600n }, //  ~1 every 2 years
   { code: 'P', name: 'platinum', minLuck: 10_080n }, // ~1 a week
   { code: 'G', name: 'gold', minLuck: 1_440n }, //     ~1 a day
   { code: 'S', name: 'silver', minLuck: 60n }, //      ~1 an hour
@@ -205,7 +209,7 @@ export function draw({ pow, height, claims }) {
 
 // ---------------------------------------------------------------- casts (§7)
 
-const CAST_RE = /^<!--DOGEBAR 1 ([SGPMC]) ([0-9a-f]{8})-->/;
+const CAST_RE = /^<!--DOGEBAR 1 ([SGPMRC]) ([0-9a-f]{8})-->/;
 export const CAST_HALLMARK_LEN = 27;
 
 /** The hallmark at the start of a cast's body: { metal code, block } or null. */
@@ -220,6 +224,7 @@ const FINISH = {
   G: ['#ffe58a', '#b8860b', 'GOLD'],
   P: ['#eef2f6', '#7d8a99', 'PLATINUM'],
   M: ['#fff7d6', '#6b6fd8', 'MOON'],
+  R: ['#ffb38a', '#7a2410', 'MARS'],
   C: ['#ffd9c0', '#8a4526', 'COPPER'],
 };
 

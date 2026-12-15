@@ -23,6 +23,8 @@ function build() {
     ['luck 10,080: platinum', 10_080n, 'platinum'],
     ['luck 525,599: platinum', 525_599n, 'platinum'],
     ['luck 525,600: moon', 525_600n, 'moon'],
+    ['luck 1,123,199: moon', 1_123_199n, 'moon'],
+    ['luck 1,123,200: Mars', 1_123_200n, 'mars'],
   ]) {
     v.strikes.push({ note, target: T.toString(), hash: (T / luck).toString(), expect });
   }
@@ -85,7 +87,7 @@ function build() {
   const ore = oreFromRound(round.map((c) => ({ ...c, melt: BigInt(c.melt) })), 1);
   v.ore.push({ note: 'losers keep their melt as ore; the winner (index 1) earns none', claims: round, winner: 1, expect: Object.fromEntries([...ore].map(([a, k]) => [a, k.toString()])) });
 
-  for (const code of ['S', 'G', 'P', 'M', 'C']) {
+  for (const code of ['S', 'G', 'P', 'M', 'R', 'C']) {
     v.casts.push({ body: toHex(makeCast({ code, block: 6_543_210, weightKoinu: 4_200_000_000n })), expect: { code, block: 6_543_210 } });
   }
   v.casts.push({ body: toHex(new TextEncoder().encode('<!--DOGEBAR 1 X 0063d7ea--><svg/>')), expect: null });

@@ -11,8 +11,9 @@
 Dogecoin's proof of work strikes bars, and people melt DOGE for a chance to win them.
 
 * **Strikes.** Every block's winning hash lands some random distance below its target. When it is
-  at least 60, 1,440, 10,080 or 525,600 times below, Dogecoin's own hour, day, week and year in
-  blocks, the block strikes a silver, gold, platinum or moon bar. Nobody can plan or fake it.
+  at least 60, 1,440, 10,080, 525,600 or 1,123,200 times below, Dogecoin's own hour, day, week and
+  year in blocks, and the 780 days between Mars launch windows, the block strikes a silver, gold,
+  platinum, moon or Mars bar. Nobody can plan or fake it.
 * **Melts.** Anyone may send a claim that destroys at least Ð 1. Each strike ends a round, and its
   own hash draws one claim from that round, weighted by DOGE melted. The bar lands on the winner's
   claim output, in their wallet.
@@ -46,9 +47,11 @@ At the 1,372 blocks a day Dogecoin made in December 2026:
 | Silver | 60 to 1,439 | 22 a day | ~8,000 | ~103,800 |
 | Gold | 1,440 to 10,079 | 6 a week | ~300 | ~3,870 |
 | Platinum | 10,080 to 525,599 | 1 a week | ~49 | ~632 |
-| Moon | 525,600 or more | 1 a year | ~1 | ~12 |
+| Moon | 525,600 to 1,123,199 | 1 every 2 years | ~0.5 | ~7 |
+| Mars | 1,123,200 or more | 1 per Mars window (~2.2 years) | ~0.45 | ~6 |
 
-Copper is not struck. It is forged from the melt of claims that did not win (§9).
+Mars is the top metal: 1,123,200 blocks is 780 days of Dogecoin's minute clock, one synodic period
+of Mars, the time between the windows when ships can launch from Earth to Mars. Copper is not struck. It is forged from the melt of claims that did not win (§9).
 
 A valid block's PoW hash is uniform below its target, so the chance of luck at least `k` is exactly
 `1/k` for every block. The "before launch" column is that expectation over the 6.5 million blocks
@@ -128,7 +131,7 @@ The holder of a bar may give it art that any Doginals explorer shows. An inscrip
 **cast** of a bar when:
 
 1. Its body begins with the 27-byte hallmark `<!--DOGEBAR 1 X HHHHHHHH-->`, where `X` is the bar's
-   metal (`S`, `G`, `P`, `M`, or `C` for copper) and `HHHHHHHH` its block height in lowercase hex (for
+   metal (`S`, `G`, `P`, `M`, `R` for Mars, or `C` for copper) and `HHHHHHHH` its block height in lowercase hex (for
    copper, the height of its forge).
 2. Its genesis transaction's input 0 carries the envelope and spends the outpoint holding the bar,
    with the bar at offset 0.
@@ -208,7 +211,7 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
 * **Odds.** About one round an hour. A claim's chance is its share of that round's melt.
 * **Withholding.** A miner who finds a striking block learns its draw first. Throwing the block away
   (Ð 10,000 plus fees) does not redraw that bar: the strike is gone, and the round stays open for the
-  next strike, which is almost always silver. Withholding cannot win a miner a gold, platinum or moon
+  next strike, which is almost always silver. Withholding cannot win a miner a gold, platinum, moon or Mars
   bar it lost; it only buys another draw at a later bar.
 * **Finality.** A strike, its draw and its bar follow the striking block. If a reorganization
   removes that block, its bar goes with it and the round stays open. Wallets and markets SHOULD
