@@ -65,7 +65,7 @@ A transaction is a **claim** when:
 2. That `OP_RETURN` output's value is at least 子 100,000,000 (Ð 1). This value is the **melt**: an
    `OP_RETURN` output can never be spent, so the DOGE is destroyed.
 3. Output 0, the **claim output**, is P2PKH or P2SH and holds at least 子 100,000.
-4. It is confirmed at height `A` or later.
+4. It is not a coinbase transaction, and it is confirmed at height `A` or later.
 
 The claim output belongs to the prospector. It is where a won bar lands.
 
@@ -125,7 +125,8 @@ of content type `application/json`:
 ```
 
 `mark` is 4 characters `[A-Z0-9]`, `pay` a Dogecoin mainnet address, `fee` a decimal string of
-koinu (0 to 18 digits). The first valid registration of a mark, in chain order, owns it.
+koinu (0 to 18 digits). The first valid registration of a mark at height `A` or later, in chain
+order, owns it. The registration must be a single-transaction Doginal.
 
 A claim's mark is **verified** when the claim's `OP_RETURN` names a refiner registered before the
 claim, and the claim transaction's outputs pay that refiner's `pay` address at least `fee` koinu
