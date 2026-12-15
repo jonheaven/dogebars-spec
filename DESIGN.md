@@ -18,7 +18,7 @@ exists may still apply.
 | G8 | **Dogecoin-native** | Use Dogecoin's own parameters, not Bitcoin's |
 | G9 | **A story and beautiful art** | People buy story; collectors buy beauty and provenance |
 | G10 | **Works with today's wallets** | Claims are ordinary transactions; UTXO APIs (like MyDoge's) are enough to find your coins |
-| G11 | **Legally sound** | A launch that sites can't safely offer doesn't launch |
+| G11 | **Nobody holds the money** | Permissionless means nothing to trust: no pot, no custodian, no owner to rug, seize or switch off |
 
 ## 2. The four designs we tried
 
@@ -35,7 +35,7 @@ exists may still apply.
 | G8 Dogecoin-native | ✗ Bitcoin's scarce blockspace | ~ | ✓ scrypt, 子 assay | ✓ scrypt luck on Dogecoin's minute clock, 子, OP_RETURN burns |
 | G9 story | ~ | ✗ | ✓ | ✓ the chain strikes, prospectors melt, wild bars since 2013 |
 | G10 today's wallets | ✓ | ✓ | ~ hand-mining in a browser | ✓ claims are one ordinary transaction |
-| G11 legal | ✓ a purchase | ✓ | ✓ | **? a paid draw; see §5** |
+| G11 no custody | ✗ the mint takes the money | ✓ | ✓ | ✓ the melt is burned |
 
 **Why A fails on Dogecoin.** Bitbars works on Bitcoin because blockspace there is expensive, so a
 bar of bytes costs real money. Dogecoin fees are about Ð 0.01 per kB: a 100 kB "bar" costs about Ð 1.
@@ -61,11 +61,11 @@ Once the chain strikes a bar, someone has to receive it. The options:
 | **The miner only** | Pure, but normal people never take part, pools rarely use inscription-aware wallets, and bars get spent as fees. This is still what happens to *wild bars* (strikes before launch, and rounds nobody claimed) |
 | **First claim after the strike** | A mempool race. Bots and miners (who order transactions) win every time |
 | **Equal chance per claim** | Sybil attack: split Ð 100 into 100 claims and get 100 tickets. Weighting by melt makes splitting pointless |
-| **Highest melt wins** (an all-pay auction) | No chance involved, which may help legally (§5). But the richest prospector wins every bar, and small holders stop showing up |
-| **Lock DOGE instead of burning it** (a "no-loss" draw: weight = coins time-locked through the round) | Nobody loses money, which also may help legally. But it needs time-locked scripts that today's wallets can't spend from, whales play for free, and the bar no longer proves anything was paid (G6) |
+| **Highest melt wins** (an all-pay auction) | No luck involved. But the richest prospector wins every bar, and small holders stop showing up |
+| **Lock DOGE instead of burning it** (a "no-loss" draw: weight = coins time-locked through the round) | Nobody loses money. But it needs time-locked scripts that today's wallets can't spend from, whales play for free, and the bar no longer proves anything was paid (G6) |
 | **Prospect with proof of work** | Electricity instead of DOGE. ASIC farms win everything: the bot problem again |
 | **Pay the melt to the miner instead of burning it** | A miner could put its own claims in its own blocks and pay itself, playing for free. Only a burn costs everyone the same |
-| **Pay the melt to a treasury or the sites** | Makes the protocol someone's business, and the sites would be running a lottery for profit. Sites earn from mint-mark fees instead (§5) |
+| **Pay the melt to a treasury or the sites** | Makes the protocol someone's business and someone's pot to trust (G11). Sites earn from mint-mark fees instead (§5) |
 | **Weighted draw by DOGE burned** ✓ | Each claim's chance equals its share of the burn: sybil-proof, bot-proof, open to a Ð 1 holder, and the burn is the bar's provable cost |
 
 ## 4. Where the melted DOGE goes
@@ -74,11 +74,11 @@ The melt is burned. Every other destination puts someone in charge of a pot of m
 
 | Destination | Why not |
 | --- | --- |
-| **An operator holds it** | That operator is now running a lottery for profit, the clearest legal problem there is (G11). It can be hacked, rugged or seized, it becomes the protocol's owner (G1, G7), and every other site has to trust it |
-| **A pool backs the bars** (a bar redeems for its share, like a pawn shop with a guaranteed price) | Dogecoin L1 has no smart contracts, so a pool is just a multisig with keyholders: custody again. A guaranteed redemption price turns bars into receipts for a pot of money, which looks like a financial product, and it caps the bar's value at the pot instead of letting collectors price the story. DRC2.0 contracts can't hold or pay out L1 DOGE either: they only hold tokens deposited into them |
-| **The winner gets the pot** | A plain jackpot: the most lottery-like design of all, and the bar becomes a side prize |
+| **An operator holds it** | That operator becomes the protocol's owner (G1, G7) and a pot everyone has to trust (G11). It can be hacked, rugged or seized |
+| **A pool backs the bars** (a bar redeems for its share, like a pawn shop with a guaranteed price) | Dogecoin L1 has no smart contracts, so a pool is just a multisig with keyholders: custody again. A guaranteed redemption price turns bars into receipts for a pot of money, which becomes the point of the bar, and it caps the bar's value at the pot instead of letting collectors price the story. DRC2.0 contracts can't hold or pay out L1 DOGE either: they only hold tokens deposited into them |
+| **The winner gets the pot** | A plain jackpot: the pot needs a custodian until the draw, and the bar becomes a side prize |
 | **The miner gets it** | Miners could claim from their own blocks for free (§3) |
-| **The sites get it** | Sites become lottery operators; they earn from mint-mark fees instead, a fee for a service |
+| **The sites get it** | Sites would hold everyone's DOGE and become the owners; they earn from mint-mark fees instead, a fee for a service |
 | **Burned** ✓ | Nobody holds anything, so there is nothing to steal, freeze, regulate as custody, or trust. Every Dogecoin holder benefits a little (supply shrinks), and every bar proves its cost forever |
 
 **Instant exit is a market, not a protocol rule.** Anyone, a site included, can run a "pawn shop":
@@ -129,15 +129,13 @@ better than one-of-one art. The protocol stays neutral and holds nothing.
 | **A 27-byte hallmark** naming metal and block | Enough to check a cast against the index; small | The old 238-byte hallmark: carried proof-of-work data that no longer exists |
 | **Mint marks** registered on chain, verified when the claim pays the site's fee | Sites earn for their service and can stamp their bars, with no protocol fee and no permission needed | A protocol fee: someone's business. An allowlist of sites: not open |
 
-## 6. Open decisions
+## 6. Decisions
 
-**1. A paid draw, or no chance at all (legal).** A paid entry with a chance at a prize looks like a
-lottery in many countries, even when nobody keeps the money. Burning the melt helps (there is no
-operator profit) but doesn't settle it. If legal advice says the weighted draw can't be offered, the
-switch is small and stays on chain: **highest melt wins** (ties go to the earlier claim). Nothing
-else in the spec changes. It costs fairness (whales win more) but removes chance. A third option,
-the **no-loss lock** (§3), needs wallet support that doesn't exist yet. The co-authors decide with
-legal advice before launch.
+**1. The draw is weighted by melt (settled).** Every Ð melted is one more share of the chance, so a
+Ð 1 holder has a real shot at a moon bar and a whale can't buy certainty. The chain runs it: no
+operator, no pot, nobody earning from it, nothing to switch off. Doge Bars is permissionless
+on-chain culture, and the draw is part of the fun. Highest melt wins and the no-loss lock were
+weighed and rejected (§3).
 
 **2. Forging.** Melting several bars into a higher metal would let people stack small wins. We left
 it out: it creates metal the chain didn't strike, and so weakens G1 and G2. The round weight already
@@ -156,12 +154,10 @@ stacks the melt. It can be added later as its own rule if the community wants it
 
 ## 8. Verdict
 
-Of everything we considered, design D is the only one that meets G1–G10 together:
+Of everything we considered, design D is the only one that meets every goal together:
 - **Chain-issued:** the chain issues every bar, by luck nobody can plan.
 - **Scarce and frequent:** a supply fixed by Dogecoin's own clock, with a draw every hour.
 - **Unbottable:** a bot's DOGE has the same chance as a person's.
 - **No junk:** nothing is inscribed that nobody wants.
 - **Worth tied in:** every bar proves the DOGE burned to win it.
-
-Its one unsettled cost is G11. That is a decision about the draw, not about the design, and §6
-gives the on-chain fallback.
+- **Nobody holds the money:** the melt is burned, so there is nothing to trust.

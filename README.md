@@ -110,8 +110,7 @@ things that can't be cheap: luck in Dogecoin's proof of work, and DOGE melted fo
 `OP_RETURN`, not an inscription. Nothing is inscribed until a bar exists and its owner wants art.
 
 **What are the risks?** Demand is unproven. Wallets need Doge Bars support to show bars before they
-are cast. Melted DOGE is gone, win or lose. And paying for a chance at a prize can count as a lottery
-under some countries' laws, even with no operator; each site must check its own.
+are cast. Melted DOGE is gone, win or lose.
 
 ## Doge Bars and Bitbars
 
@@ -160,4 +159,3 @@ shows and sells on all of them. They launch together at the same activation heig
 * Mint marks and fees.
 * The shared listing format, and who builds what.
 * The wild-bar list from a full chain scan, published alongside the spec.
-* Legal advice on prospecting in each site's markets.

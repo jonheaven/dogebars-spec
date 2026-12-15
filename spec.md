@@ -156,9 +156,6 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
   its round ends. If it is spent first, the bar still follows its koinu (§6).
 * **Standardness.** Dogecoin Core relays `OP_RETURN` outputs that carry a value; it is how provable
   burns are made. Mint sites SHOULD still test claims on regtest before launch.
-* **Law.** Paying (melting) for a chance at a prize can count as a lottery in some places, even with
-  no operator taking the money. Mint sites SHOULD get legal advice for their markets before offering
-  claims. [DESIGN.md](DESIGN.md) §6 gives the no-chance fallback (highest melt wins).
 * **Liquidity.** The protocol holds no money. Anyone may run standing bids for bars from their own
   DOGE (DESIGN.md §4).
 
