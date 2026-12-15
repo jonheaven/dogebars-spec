@@ -12,7 +12,11 @@ export const METALS = [
 ];
 /** Protocol byte for prospecting claims (protocol-codes registry). */
 export const CLAIM_CODE = 0xd5;
-export const CLAIM_VERSION = 0x01;
+/** Second payload byte: a plain claim, or one naming a mint mark. */
+export const KIND_PLAIN = 0x01;
+export const KIND_MARKED = 0x02;
+/** Standard relay carries at most 80 bytes of `OP_RETURN` data. */
+export const MAX_PAYLOAD = 80;
 /** Least a claim may melt: Ð 1. */
 export const MIN_MELT = 100_000_000n;
 /** Least a claim output may hold: the dust limit, 子 100,000. */
@@ -85,22 +89,56 @@ export function parseClaim(outputs) {
   const claimOut = outputs[0];
   if (!(P2PKH.test(claimOut.script) || P2SH.test(claimOut.script))) return null;
   if (claimOut.value < MIN_CLAIM_OUTPUT) return null;
-  const s = nulls[0].script;
+  const payload = onePush(nulls[0].script);
+  if (!payload || payload.length < 2 || payload.length > MAX_PAYLOAD || payload[0] !== CLAIM_CODE) return null;
   let mark;
-  if (s === '6a02d501') mark = NO_MARK;
-  else if (/^6a06d501[0-9a-f]{8}$/.test(s)) {
-    mark = Buffer.from(s.slice(8), 'hex').toString('latin1');
+  let rest;
+  if (payload[1] === KIND_PLAIN) {
+    mark = NO_MARK;
+    rest = payload.subarray(2);
+  } else if (payload[1] === KIND_MARKED) {
+    if (payload.length < 6) return null;
+    mark = Buffer.from(payload.subarray(2, 6)).toString('latin1');
     if (!/^[A-Z0-9]{4}$/.test(mark)) return null;
+    rest = payload.subarray(6);
   } else return null;
   if (nulls[0].value < MIN_MELT) return null;
-  return { melt: nulls[0].value, mark };
+  return { melt: nulls[0].value, mark, note: readNote(rest) };
 }
 
-/** The OP_RETURN script for a claim. */
-export function claimScript(mark = NO_MARK) {
-  if (mark === NO_MARK) return '6a02d501';
-  if (!/^[A-Z0-9]{4}$/.test(mark)) throw new Error('bad mark');
-  return '6a06d501' + Buffer.from(mark, 'latin1').toString('hex');
+/** The data of an `OP_RETURN` script holding exactly one direct or `OP_PUSHDATA1` push, else null. */
+function onePush(scriptHex) {
+  const s = Buffer.from(scriptHex, 'hex');
+  if (s.length < 2 || s[0] !== 0x6a) return null;
+  let at = 1;
+  let len = s[at++];
+  if (len === 0x4c) {
+    if (s.length < 3) return null;
+    len = s[at++];
+  } else if (len < 0x01 || len > 0x4b) return null;
+  if (s.length !== at + len) return null;
+  return new Uint8Array(s.subarray(at));
+}
+
+/** A note is UTF-8 text; empty or invalid bytes mean no note. */
+function readNote(bytes) {
+  if (!bytes.length) return null;
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+/** The OP_RETURN script for a claim, with an optional mark and note. */
+export function claimScript(mark = NO_MARK, note = '') {
+  const head = mark === NO_MARK ? [CLAIM_CODE, KIND_PLAIN] : [CLAIM_CODE, KIND_MARKED];
+  if (mark !== NO_MARK && !/^[A-Z0-9]{4}$/.test(mark)) throw new Error('bad mark');
+  const markBytes = mark === NO_MARK ? [] : [...Buffer.from(mark, 'latin1')];
+  const payload = [...head, ...markBytes, ...new TextEncoder().encode(note)];
+  if (payload.length > MAX_PAYLOAD) throw new Error('note too long');
+  const push = payload.length <= 0x4b ? [payload.length] : [0x4c, payload.length];
+  return Buffer.from([0x6a, ...push, ...payload]).toString('hex');
 }
 
 // ---------------------------------------------------------------- the draw (§5)

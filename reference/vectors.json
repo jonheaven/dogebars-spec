@@ -64,7 +64,8 @@
    ],
    "expect": {
     "melt": "100000000",
-    "mark": "----"
+    "mark": "----",
+    "note": null
    }
   },
   {
@@ -76,13 +77,110 @@
     },
     {
      "value": "2500000000",
-     "script": "6a06d501444c4f4c"
+     "script": "6a06d502444c4f4c"
     }
    ],
    "expect": {
     "melt": "2500000000",
-    "mark": "DLOL"
+    "mark": "DLOL",
+    "note": null
    }
+  },
+  {
+   "note": "melt Ð 500 with a note",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "50000000000",
+     "script": "6a15d5016861707079206e6577207965617220f09f8e86"
+    }
+   ],
+   "expect": {
+    "melt": "50000000000",
+    "mark": "----",
+    "note": "happy new year 🎆"
+   }
+  },
+  {
+   "note": "mark and a 74-byte note (OP_PUSHDATA1)",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a4c50d502444c4f4c7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777"
+    }
+   ],
+   "expect": {
+    "melt": "100000000",
+    "mark": "DLOL",
+    "note": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+   }
+  },
+  {
+   "note": "note that is not UTF-8: claim stands, no note",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a04d501ff00"
+    }
+   ],
+   "expect": {
+    "melt": "100000000",
+    "mark": "----",
+    "note": null
+   }
+  },
+  {
+   "note": "payload over 80 bytes",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a4c51d50177777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777"
+    }
+   ],
+   "expect": null
+  },
+  {
+   "note": "OP_PUSHDATA1 length does not match",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a4c05d501"
+    }
+   ],
+   "expect": null
+  },
+  {
+   "note": "two pushes",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a02d50101ff"
+    }
+   ],
+   "expect": null
   },
   {
    "note": "melt below Ð 1",
@@ -135,13 +233,13 @@
     },
     {
      "value": "100000000",
-     "script": "6a06d501646c6f6c"
+     "script": "6a06d502646c6f6c"
     }
    ],
    "expect": null
   },
   {
-   "note": "wrong version",
+   "note": "marked kind without a full mark",
    "outputs": [
     {
      "value": "100000",
@@ -149,7 +247,21 @@
     },
     {
      "value": "100000000",
-     "script": "6a02d502"
+     "script": "6a04d502444c"
+    }
+   ],
+   "expect": null
+  },
+  {
+   "note": "unknown kind",
+   "outputs": [
+    {
+     "value": "100000",
+     "script": "76a914111111111111111111111111111111111111111188ac"
+    },
+    {
+     "value": "100000000",
+     "script": "6a02d503"
     }
    ],
    "expect": null

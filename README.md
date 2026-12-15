@@ -32,15 +32,34 @@ own hash picks one claim from everyone who melted since the last strike, with ch
 to the DOGE melted. The bar appears in the winner's wallet. The bar's **weight** is all the DOGE
 melted in its round: the losers' DOGE melts into the winner's bar.
 
+**A claim can say something.** The same burn carries a short message, so "Ð 500 for the new year" is
+a burn anyone can read and a ticket in the draw. If it wins, the words are engraved on the bar.
+
 Before launch, and whenever nobody claims, bars stay with the miner who struck them: the **wild
 bars**. About 100,000 silver, 3,900 gold, 630 platinum and 12 moon bars were struck between 2013
 and today. Some sit with mining pools. Some were spent long ago and travel through wallets that
 don't know they carry gold. Some are in wallets nobody will ever open again.
 
+## Why write a note
+
+Every claim can carry up to 78 bytes of your own words, and the bar that wins is engraved with them
+for good. That turns each round into a small custom mint of your own:
+
+* **You write the inscription before the metal exists.** Nobody knows whether the next strike is a
+  silver bar or the once-a-year moon. Write something worth keeping, and if luck lands a moon on it,
+  your words are on one of the rarest objects on Dogecoin.
+* **Grails get made, not bought.** A gold bar engraved "much wow 2027" from the first block of the
+  year, a moon bar that says "i told you so" at the top of a cycle: the words and the moment make the
+  grail. Collectors bid on what a bar says as much as on its metal.
+* **It's a burn with a message, the oldest Dogecoin custom.** "Ð 500 for the new year" is a post
+  anyone can read, a place on the burn boards, and a ticket in the draw, all in one transaction.
+* **Nobody's permission.** The engraving is chain data. Every explorer, wallet and marketplace that
+  reads Doge Bars shows the same words on the same bar.
+
 ## What you see, step by step
 
-1. On a Doge Bars site you press **Prospect** and choose how much to melt, say Ð 10. Your wallet
-   signs one transaction.
+1. On a Doge Bars site you press **Prospect**, choose how much to melt, say Ð 10, and write a note
+   if you like. Your wallet signs one transaction.
 2. Within the hour the next lucky block lands. The site shows the round: who melted, how much, and
    the draw.
 3. If you win, the bar is already in your wallet. Any Doge Bars-aware wallet or explorer shows it as
@@ -106,8 +125,8 @@ things that can't be cheap: luck in Dogecoin's proof of work, and DOGE melted fo
 * **Something for everyone.** Number nerds get luck factors, hashes and weights. Normies get actual
   Dogecoin gold bars.
 
-**Doesn't this fill the chain with junk?** No. A claim is a normal transaction with a 6-byte
-`OP_RETURN`, not an inscription. Nothing is inscribed until a bar exists and its owner wants art.
+**Doesn't this fill the chain with junk?** No. A claim is a normal transaction with one small
+`OP_RETURN` (80 bytes at most), not an inscription. Nothing is inscribed until a bar exists and its owner wants art.
 
 **What are the risks?** Demand is unproven. Wallets need Doge Bars support to show bars before they
 are cast. Melted DOGE is gone, win or lose.
@@ -129,7 +148,7 @@ one-of-a-kind pieces), from one operator's mint and marketplace.
 | Grades | Size (1–256 kB) | Metal by luck: silver, gold, platinum, moon | Rarity people grasp at a glance, on Dogecoin's own clock |
 | What it is on chain | An inscription of exact size | A koinu, plus an optional cast inscription | Only bars someone cares about get inscribed |
 | Self-reference | Each bar names its sat | Each bar is its koinu; a cast names its block and sits on the bar | Same anti-copy idea |
-| Art | On chain, draws its sat number | On chain SVG: metal, block, weight, mark | Same: the art is the inscription |
+| Art | On chain, draws its sat number | On chain SVG: metal, block, weight in Ð and 子, mark, the winner's engraving, and the Kabosu face struck in by recursion to its existing inscription | Same: the art is the inscription |
 | Fees | No mint fee; network fees and 330-sat postage | No protocol fee; each site sets its own through its mint mark; the melt is burned, not paid to anyone | Sites earn for their service; the protocol stays neutral |
 | Trading | Their marketplace, signed sale offers, no fee | Any marketplace, the same kind of signed offers | Same mechanism, shared liquidity |
 | Mining | None | Every block is a chance to strike | Dogecoin's miners are the mint |

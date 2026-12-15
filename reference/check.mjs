@@ -32,14 +32,22 @@ function build() {
     { value: out0v.toString(), script: out0 },
     { value: melt.toString(), script },
   ];
+  const longNote = 'w'.repeat(74);
   for (const [note, outputs, expect] of [
-    ['melt Ð 1, no mark', ok(D1), { melt: D1.toString(), mark: '----' }],
-    ['melt Ð 25 with mark DLOL, P2SH claim output', ok(25n * D1, claimScript('DLOL'), SH), { melt: (25n * D1).toString(), mark: 'DLOL' }],
+    ['melt Ð 1, no mark', ok(D1), { melt: D1.toString(), mark: '----', note: null }],
+    ['melt Ð 25 with mark DLOL, P2SH claim output', ok(25n * D1, claimScript('DLOL'), SH), { melt: (25n * D1).toString(), mark: 'DLOL', note: null }],
+    ['melt Ð 500 with a note', ok(500n * D1, claimScript('----', 'happy new year 🎆')), { melt: (500n * D1).toString(), mark: '----', note: 'happy new year 🎆' }],
+    ['mark and a 74-byte note (OP_PUSHDATA1)', ok(D1, claimScript('DLOL', longNote)), { melt: D1.toString(), mark: 'DLOL', note: longNote }],
+    ['note that is not UTF-8: claim stands, no note', ok(D1, '6a04d501ff00'), { melt: D1.toString(), mark: '----', note: null }],
+    ['payload over 80 bytes', ok(D1, '6a4c51d501' + '77'.repeat(79)), null],
+    ['OP_PUSHDATA1 length does not match', ok(D1, '6a4c05d501'), null],
+    ['two pushes', ok(D1, '6a02d50101ff'), null],
     ['melt below Ð 1', ok(D1 - 1n), null],
     ['claim output below dust', ok(D1, claimScript(), PKH, 99_999n), null],
     ['claim output is not P2PKH or P2SH', ok(D1, claimScript(), '0014' + '33'.repeat(20)), null],
-    ['lowercase mark', ok(D1, '6a06d501' + Buffer.from('dlol').toString('hex')), null],
-    ['wrong version', ok(D1, '6a02d502'), null],
+    ['lowercase mark', ok(D1, '6a06d502' + Buffer.from('dlol').toString('hex')), null],
+    ['marked kind without a full mark', ok(D1, '6a04d502444c'), null],
+    ['unknown kind', ok(D1, '6a02d503'), null],
     ['two OP_RETURN outputs', [...ok(D1), { value: '0', script: '6a02d501' }], null],
   ]) {
     v.claims.push({ note, outputs, expect });
@@ -80,7 +88,7 @@ if (process.argv.includes('--write')) {
   for (const s of v.strikes) check((strikeFromHash(BigInt(s.hash), BigInt(s.target))?.metal ?? null) === s.expect, `strike: ${s.note}`);
   for (const c of v.claims) {
     const got = parseClaim(c.outputs.map((o) => ({ value: BigInt(o.value), script: o.script })));
-    const norm = got && { melt: got.melt.toString(), mark: got.mark };
+    const norm = got && { melt: got.melt.toString(), mark: got.mark, note: got.note };
     check(JSON.stringify(norm) === JSON.stringify(c.expect), `claim: ${c.note}`);
   }
   for (const d of v.draws) {

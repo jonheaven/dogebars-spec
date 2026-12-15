@@ -60,14 +60,25 @@ Each strike makes one bar, named by its metal and block: "the gold bar of block 
 
 A transaction is a **claim** when:
 
-1. Exactly one of its outputs is an `OP_RETURN`, and that script is exactly `6a 02 d5 01`, or
-   `6a 06 d5 01 <mark>` where `<mark>` is 4 bytes of `[A-Z0-9]` (§8).
+1. Exactly one of its outputs is an `OP_RETURN`, and that script is `OP_RETURN` followed by one
+   push and nothing else: a direct push (`01`–`4b`) or `OP_PUSHDATA1` (`4c`). The pushed bytes,
+   the **payload**, are at most 80 bytes and are one of:
+   * `d5 01 <note>`: a plain claim;
+   * `d5 02 <mark> <note>`: a claim naming a mint mark, where `<mark>` is 4 bytes of `[A-Z0-9]`
+     (§8).
 2. That `OP_RETURN` output's value is at least 子 100,000,000 (Ð 1). This value is the **melt**: an
    `OP_RETURN` output can never be spent, so the DOGE is destroyed.
 3. Output 0, the **claim output**, is P2PKH or P2SH and holds at least 子 100,000.
 4. It is not a coinbase transaction, and it is confirmed at height `A` or later.
 
 The claim output belongs to the prospector. It is where a won bar lands.
+
+**Notes.** A claim's `<note>` is the prospector's message: up to 78 bytes, or 74 with a mark, and it
+may be empty. It is read as UTF-8; bytes that are not valid UTF-8 count as no note, and the claim
+still stands. A note never affects the draw. A won bar carries its winning claim's note, its
+**engraving**, and renderers SHOULD show it with the bar. A claim is also an ordinary burn with a
+message: boards that list `OP_RETURN` messages SHOULD show a claim's note rather than its first
+bytes.
 
 ## 5. Rounds and the draw
 
@@ -113,7 +124,8 @@ The holder of a bar may give it art that any Doginals explorer shows. An inscrip
 
 Input 0's first koinu becomes output 0's first koinu, so the inscription sits on the bar itself and
 they move together from then on. After the hallmark the body is free; it SHOULD be SVG or HTML that
-draws the bar.
+draws the bar, and it MAY recurse to other inscriptions (`/content/<id>`) instead of repeating them.
+A won bar's art SHOULD show its engraving.
 
 ## 8. Mint marks
 
@@ -136,8 +148,8 @@ in total. A won bar carries its claim's verified mark. A mark never affects the 
 
 * **Strikes:** height, metal, luck.
 * **Rounds:** claims, total melt, winner (or wild).
-* **Bars:** metal, block, weight, verified mark, current location (outpoint and offset), cast
-  inscription if any.
+* **Bars:** metal, block, weight, verified mark, engraving, current location (outpoint and offset),
+  cast inscription if any.
 
 Strikes, rounds and draws are pure functions of the chain. Bar locations follow the same rules as
 inscriptions. After a reorganization, recompute the affected strikes, rounds and locations.

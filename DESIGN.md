@@ -29,7 +29,7 @@ exists may still apply.
 | G2 scarce | ✗ unlimited | ✗ grows with every block forever | ✗ common bars unlimited | ✓ ~8,000 a year, fixed by probability |
 | G3 frequent | ✓ | ✓ | ✗ gold weekly, moon every 2 years, and only miners got them | ✓ a draw about every hour, gold about daily |
 | G4 fair, unbottable | ✗ whoever pays | ✗ mempool race, bots win | ~ rare: yes; common: ASICs beat people | ✓ luck can't be botted; Ð 1 from a bot = Ð 1 from a person |
-| G5 no junk | ✗ | ✗ | ✗ every cast bar is an inscription | ✓ claims are 6-byte `OP_RETURN`s; art only on bars that exist |
+| G5 no junk | ✗ | ✗ | ✗ every cast bar is an inscription | ✓ claims are one `OP_RETURN` of at most 80 bytes; art only on bars that exist |
 | G6 worth tied in | ✗ on Dogecoin | ✗ | ~ work, but cheap for ASIC owners | ✓ the DOGE burned in its round, plus the luck |
 | G7 open | ✗ one operator | ✓ | ✓ | ✓ |
 | G8 Dogecoin-native | ✗ Bitcoin's scarce blockspace | ~ | ✓ scrypt, 子 assay | ✓ scrypt luck on Dogecoin's minute clock, 子, OP_RETURN burns |
@@ -104,7 +104,8 @@ better than one-of-one art. The protocol stays neutral and holds nothing.
 | Rule | Why | Alternatives we didn't take |
 | --- | --- | --- |
 | A claim is an **`OP_RETURN` whose value is burned** | Provably unspendable, and kept out of the UTXO set entirely | A burn address: unspendable only by convention, and it bloats the UTXO set forever. An inscription per claim: the junk G5 rules out |
-| **Binary code `0xD5`**, version `0x01`, optional 4-character mark | Follows the shared protocol-codes registry: one byte, nothing to misparse. Six bytes in all | A text marker like `Ð:BARS`: longer and needs UTF-8 handling |
+| **Binary code `0xD5`**, then a kind byte: `0x01` plain, `0x02` with a 4-character mark | Follows the shared protocol-codes registry: one byte, nothing to misparse. The kind byte says whether a mark follows, so a note can never be mistaken for one | A text marker like `Ð:BARS`: longer and needs UTF-8 handling. Telling a mark from a note by its letters: a note starting `WOW!` would parse as a mark |
+| **A claim may carry a note**, and a won bar is engraved with it | Dogecoin relays one `OP_RETURN` per transaction, so a burn with a message and a claim must be the same output. Burning to say something ("Ð 500 for the new year") is already a Dogecoin custom; now that burn is also a ticket, and if it wins, the words ride on the bar for good. The note costs nothing extra and cannot touch the draw, which reads only the striking block | Notes in a second transaction: twice the fees, and the words are not tied to the burn. No notes: claims are bare bytes nobody wants to read |
 | **Minimum melt Ð 1** (子 100,000,000) | Low enough for anyone; high enough that flooding rounds with claims costs about 100 times a normal transaction fee. A round number in Dogecoin's own units | No minimum: dust claims would bloat every indexer's round lists. Higher: shuts out small holders |
 | **The bar lands on output 0's first koinu** | A spendable output the prospector controls: the bar arrives in their wallet with no further transaction (the "it just shows up" experience) | A separate mint transaction after winning: an extra fee and step, and unclaimed wins pile up |
 | Output 0 must be **P2PKH or P2SH, at least 子 100,000** | Address types every Dogecoin wallet understands; 子 100,000 is Dogecoin's dust limit, so the output is a real, spendable coin | Any script: bars could land on outputs no wallet can see or spend |
