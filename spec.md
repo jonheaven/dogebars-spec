@@ -76,7 +76,10 @@ The claim output belongs to the prospector. It is where a won bar lands.
 **Notes.** A claim's `<note>` is the prospector's message: up to 78 bytes, or 74 with a mark, and it
 may be empty. It is read as UTF-8; bytes that are not valid UTF-8 count as no note, and the claim
 still stands. A note never affects the draw. A won bar carries its winning claim's note, its
-**engraving**, and renderers SHOULD show it with the bar. A claim is also an ordinary burn with a
+**engraving**, and renderers SHOULD show it with the bar. Renderers MUST treat a note as plain text,
+never markup, and SHOULD drop control, zero-width and bidirectional-override characters before
+showing it, so an engraving cannot reorder or hide what a bar appears to say. A frontend MAY hide an
+engraving it will not show; the engraving stays on chain. A claim is also an ordinary burn with a
 message: boards that list `OP_RETURN` messages SHOULD show a claim's note rather than its first
 bytes.
 
@@ -144,6 +147,9 @@ A claim's mark is **verified** when the claim's `OP_RETURN` names a refiner regi
 claim, and the claim transaction's outputs pay that refiner's `pay` address at least `fee` koinu
 in total. A won bar carries its claim's verified mark. A mark never affects the draw.
 
+A mark's `fee` is a floor: a site may charge more in the same transaction, priced however it likes.
+A fee of 0 lets any claim carry the mark.
+
 ## 9. What an indexer records
 
 * **Strikes:** height, metal, luck.
@@ -157,9 +163,21 @@ inscriptions. After a reorganization, recompute the affected strikes, rounds and
 ## 10. Notes (informative)
 
 * **Odds.** About one round an hour. A claim's chance is its share of that round's melt.
-* **Withholding.** A miner who finds a striking block learns its draw first and could throw the
-  block away (Ð 10,000 plus fees) to redraw. That only pays when one bar is worth more than a block,
-  and even then the next strike is another fair draw.
+* **Withholding.** A miner who finds a striking block learns its draw first. Throwing the block away
+  (Ð 10,000 plus fees) does not redraw that bar: the strike is gone, and the round stays open for the
+  next strike, which is almost always silver. Withholding cannot win a miner a gold, platinum or moon
+  bar it lost; it only buys another draw at a later bar.
+* **Finality.** A strike, its draw and its bar follow the striking block. If a reorganization
+  removes that block, its bar goes with it and the round stays open. Wallets and markets SHOULD
+  treat a bar as settled 6 blocks after its strike.
+* **Timing gives no edge.** Nobody can predict which block strikes, so there is no moment to snipe
+  and no speed race: a claim in any block of the round has the same odds per Ð. Claims in the
+  striking block wait for the next round, so its miner cannot add a claim after seeing the hash.
+* **Splitting gives no edge.** Ten claims of Ð 1 have the same chance as one claim of Ð 10, so
+  sybils and bots gain nothing over a person with the same DOGE.
+* **What the market does.** Each round is an open contest for one bar of unknown metal. Prospectors
+  who value bars higher melt more, so over time a round's melt tends toward what its bar is worth to
+  them. The melt is the market's price for new bars, paid to nobody.
 * **Claims are small.** One ordinary transaction with an `OP_RETURN`: no inscription, nothing left
   on chain to clutter the Doginals space. Only bars get art, and only when their holders choose.
 * **Wallets.** A wallet lists its coins (for example from a UTXO API) and asks an indexer which

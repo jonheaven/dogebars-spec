@@ -8,7 +8,8 @@ lucky block makes one, about 22 silver a day, 6 gold a week, 1 platinum a week a
 melted since the last one. The bar lands in the winner's wallet. An open protocol with no owner, no
 mint, no premine and no protocol fee. Rules: [spec.md](spec.md). Why every rule is the way it is,
 and what we rejected: [DESIGN.md](DESIGN.md). Reference code and test vectors:
-[reference/](reference/). Example bars: [examples/](examples/).
+[reference/](reference/). Example bars: [examples/](examples/). Questions from skeptics and
+builders: [FAQ.md](FAQ.md).
 
 Working name. Drafted by the doginals.lol team to be co-authored with other Dogecoin builders
 before launch: issues and pull requests welcome. License: CC0.
@@ -175,6 +176,7 @@ shows and sells on all of them. They launch together at the same activation heig
 
 * The name.
 * The activation height `A`.
-* Mint marks and fees.
+* Mint marks and fees. Register each site's mark in block `A` itself, so nobody squats it, with a
+  fee floor above 0 so other sites cannot stamp it for free.
 * The shared listing format, and who builds what.
 * The wild-bar list from a full chain scan, published alongside the spec.
