@@ -133,14 +133,18 @@ The holder of a bar may give it art that any Doginals explorer shows. An inscrip
 1. Its body begins with the 27-byte hallmark `<!--DOGEBAR 1 X HHHHHHHH-->`, where `X` is the bar's
    metal (`S`, `G`, `P`, `M`, `R` for Mars, or `C` for copper) and `HHHHHHHH` its block height in lowercase hex (for
    copper, the height of its forge).
-2. Its genesis transaction's input 0 carries the envelope and spends the outpoint holding the bar,
-   with the bar at offset 0.
+2. Its genesis transaction's input 0 carries the whole envelope (a single-transaction Doginal, so
+   the body is at most about 1,390 bytes) and spends the outpoint holding the bar, with the bar at
+   offset 0. A wallet gets the bar there by spending the bar's coin as input 0 of the commit, so
+   the bar becomes the first koinu of the commit's P2SH output.
 3. It is the first inscription meeting 1–2 for that bar, in chain order.
 
 Input 0's first koinu becomes output 0's first koinu, so the inscription sits on the bar itself and
 they move together from then on. After the hallmark the body is free; it SHOULD be SVG or HTML that
 draws the bar, and it MAY recurse to other inscriptions (`/content/<id>`) instead of repeating them.
-A won bar's art SHOULD show its engraving.
+A won bar's art SHOULD show its engraving. Full bar art is larger than one transaction allows, so a
+cast SHOULD recurse: a short HTML body that loads a renderer inscribed once and passes it the bar's
+facts. The [reference site](README.md) does this; its renderer draws the art in `examples/`.
 
 ## 8. Mint marks
 
